@@ -1,0 +1,97 @@
+.paywall {
+  text-align: left;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5em;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.paywall-title {
+  margin: 0 0 0.5em 0;
+  text-align: center;
+}
+
+.paywall-message {
+  margin: 0 0 1em 0;
+  color: #333333;
+  text-align: center;
+}
+
+.paywall-signin {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5em;
+}
+
+.paywall-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 1em 0;
+}
+
+.paywall-pairing-hint {
+  margin: 0 0 0.75em 0;
+  font-size: 0.85em;
+  color: #666666;
+}
+
+.paywall-pairing-form {
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+}
+
+.paywall-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  background-color: #fff8e1;
+  color: #6d4c00;
+  margin-bottom: 1em;
+}
+
+.paywall-banner-text {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.paywall-subscribe-small {
+  font-size: 0.85em;
+  padding: 0.4em 0.9em;
+  white-space: nowrap;
+}
+
+.paywall-subscribe-large {
+  display: flex;
+  justify-content: center;
+  margin-top: 1em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .paywall {
+    background-color: #0f0f0f98;
+    color: #f6f6f6;
+  }
+
+  .paywall-message {
+    color: #d0d0d0;
+  }
+
+  .paywall-pairing-hint {
+    color: #b0b0b0;
+  }
+
+  .paywall-divider {
+    border-top-color: #333333;
+  }
+
+  .paywall-banner {
+    background-color: #3a2e00;
+    color: #ffe082;
+  }
+}

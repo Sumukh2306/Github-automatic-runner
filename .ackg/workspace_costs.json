@@ -1,0 +1,15 @@
+[
+  {
+    "id": "33668b26-649c-45ec-b6db-558161932215",
+    "workspace_path": "/Users/sumukhadn/vibecode/Github",
+    "workspace_name": "Github",
+    "agent_role": "unknown",
+    "model": "unknown",
+    "date": "2026-08-19",
+    "started_at": "2026-08-19T19:57:36.575Z",
+    "ended_at": "2026-08-19T20:10:08.059Z",
+    "input_tokens": 3486,
+    "output_tokens": 189462,
+    "total_cost": 2.852388
+  }
+]

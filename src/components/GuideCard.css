@@ -1,0 +1,73 @@
+.guide-card {
+  text-align: left;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5em;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.guide-card-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1em;
+}
+
+.guide-card-dot {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.guide-card-indicator--green {
+  background-color: #2e7d32;
+}
+
+.guide-card-indicator--yellow {
+  background-color: #b8860b;
+}
+
+.guide-card-indicator--dockergate {
+  background-color: #1565c0;
+}
+
+.guide-card-indicator--red {
+  background-color: #c62828;
+}
+
+.guide-card-title {
+  margin: 0 0 0.5em 0;
+}
+
+.guide-card-summary {
+  margin: 0 0 1em 0;
+  color: #333333;
+}
+
+.guide-card-steps {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.guide-card-steps li {
+  margin-bottom: 0.4em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .guide-card {
+    background-color: #0f0f0f98;
+    color: #f6f6f6;
+  }
+
+  .guide-card-summary {
+    color: #d0d0d0;
+  }
+}
