@@ -1,0 +1,38 @@
+{
+  "id": "repo-analyze",
+  "label": "Repo analyze pipeline",
+  "description": "Fetches a GitHub repo, deterministically detects its stack, classifies runnability (Green/Yellow/DockerGate/Red), and generates a plain-English guide when it can't safely auto-run.",
+  "files": [
+    "src-tauri/src/github_fetch.rs",
+    "src-tauri/src/stack_detect.rs",
+    "src-tauri/src/classify.rs",
+    "src-tauri/src/guide_gen.rs",
+    "src-tauri/src/types.rs",
+    "src-tauri/src/lib.rs",
+    "src/types.ts",
+    "src/lib/api.ts",
+    "src/components/RepoUrlForm.tsx",
+    "src/components/GuideCard.tsx",
+    "src/App.tsx"
+  ],
+  "imports": [
+    "src/components/DockerInstallDialog.tsx",
+    "src/components/GuideCard.css",
+    "src/components/Paywall.tsx",
+    "src/lib/opener.ts",
+    "src/lib/licenseApi.ts",
+    "src/components/RunPanel.tsx",
+    "src/App.css"
+  ],
+  "importers": [
+    "src/components/DockerInstallDialog.tsx",
+    "src/main.tsx",
+    "src/components/RunPanel.tsx"
+  ],
+  "dbSchemas": [],
+  "apiEndpoints": [],
+  "relatedFeatures": [
+    "docker-run",
+    "licensing-entitlement"
+  ]
+}

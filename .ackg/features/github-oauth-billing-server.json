@@ -1,0 +1,28 @@
+{
+  "id": "github-oauth-billing-server",
+  "label": "Licensing server: GitHub OAuth + Stripe billing",
+  "description": "Express server backing the licensing client: GitHub OAuth login/pairing-code issuance, JWT session auth middleware, user storage, and Stripe checkout/webhook handling for subscription entitlement.",
+  "files": [
+    "server/src/index.ts",
+    "server/src/github-oauth.ts",
+    "server/src/auth-middleware.ts",
+    "server/src/db.ts",
+    "server/src/stripe.ts"
+  ],
+  "imports": [],
+  "importers": [],
+  "dbSchemas": [],
+  "apiEndpoints": [
+    "POST /v1/billing/checkout-session",
+    "GET /v1/auth/github/start",
+    "GET /v1/entitlement",
+    "POST /v1/auth/exchange",
+    "POST /v1/billing/webhook",
+    "GET /v1/auth/github/callback",
+    "GET /billing/cancel",
+    "GET /billing/success"
+  ],
+  "relatedFeatures": [
+    "licensing-entitlement"
+  ]
+}

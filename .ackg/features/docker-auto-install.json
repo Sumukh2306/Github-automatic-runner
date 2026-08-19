@@ -1,0 +1,31 @@
+{
+  "id": "docker-auto-install",
+  "label": "Docker auto-install",
+  "description": "Consent-gated, best-effort automated Docker Desktop/Engine install per OS (Windows/macOS/Linux), triggered from RunPanel's \"Run it\" action when Docker isn't already installed or running.",
+  "files": [
+    "src-tauri/src/docker_installer.rs",
+    "src-tauri/src/docker_bridge.rs",
+    "src-tauri/src/lib.rs",
+    "src/components/DockerInstallDialog.tsx",
+    "src/lib/api.ts",
+    "src/App.tsx"
+  ],
+  "imports": [
+    "src/App.css",
+    "src/lib/opener.ts",
+    "src/lib/licenseApi.ts",
+    "src/components/GuideCard.tsx",
+    "src/components/Paywall.tsx",
+    "src/components/RepoUrlForm.tsx",
+    "src/components/RunPanel.tsx",
+    "src/types.ts"
+  ],
+  "importers": [
+    "src/main.tsx"
+  ],
+  "dbSchemas": [],
+  "apiEndpoints": [],
+  "relatedFeatures": [
+    "docker-run"
+  ]
+}

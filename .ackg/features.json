@@ -1,0 +1,81 @@
+{
+  "features": {
+    "repo-analyze": {
+      "id": "repo-analyze",
+      "label": "Repo analyze pipeline",
+      "description": "Fetches a GitHub repo, deterministically detects its stack, classifies runnability (Green/Yellow/DockerGate/Red), and generates a plain-English guide when it can't safely auto-run.",
+      "files": [
+        "src-tauri/src/github_fetch.rs",
+        "src-tauri/src/stack_detect.rs",
+        "src-tauri/src/classify.rs",
+        "src-tauri/src/guide_gen.rs",
+        "src-tauri/src/types.rs",
+        "src-tauri/src/lib.rs",
+        "src/types.ts",
+        "src/lib/api.ts",
+        "src/components/RepoUrlForm.tsx",
+        "src/components/GuideCard.tsx",
+        "src/App.tsx"
+      ],
+      "relatedFeatures": ["docker-run", "licensing-entitlement"]
+    },
+    "docker-run": {
+      "id": "docker-run",
+      "label": "Docker sandboxed auto-run",
+      "description": "Runs an analyzed repo inside a generated Docker container (Node or Python), streams status back to the UI, and supports stopping the container.",
+      "files": [
+        "src-tauri/src/container_runner.rs",
+        "src-tauri/src/docker_bridge.rs",
+        "src-tauri/src/sandbox_dockerfile.rs",
+        "src-tauri/src/process_runner.rs",
+        "src-tauri/src/node_runtime.rs",
+        "src-tauri/src/env_writer.rs",
+        "src-tauri/src/lib.rs",
+        "src/components/RunPanel.tsx",
+        "src/lib/api.ts",
+        "src/lib/opener.ts"
+      ],
+      "relatedFeatures": ["repo-analyze", "docker-auto-install"]
+    },
+    "docker-auto-install": {
+      "id": "docker-auto-install",
+      "label": "Docker auto-install",
+      "description": "Consent-gated, best-effort automated Docker Desktop/Engine install per OS (Windows/macOS/Linux), triggered from RunPanel's \"Run it\" action when Docker isn't already installed or running.",
+      "files": [
+        "src-tauri/src/docker_installer.rs",
+        "src-tauri/src/docker_bridge.rs",
+        "src-tauri/src/lib.rs",
+        "src/components/DockerInstallDialog.tsx",
+        "src/lib/api.ts",
+        "src/App.tsx"
+      ],
+      "relatedFeatures": ["docker-run"]
+    },
+    "licensing-entitlement": {
+      "id": "licensing-entitlement",
+      "label": "Licensing & entitlement gate",
+      "description": "Client-side pairing-code exchange, session storage, and entitlement checks that gate access to analyze/run behind an active subscription; deliberately minimal (no refresh tokens, no OS keychain, no multi-seat billing).",
+      "files": [
+        "src-tauri/src/licensing.rs",
+        "src-tauri/src/lib.rs",
+        "src/lib/licenseApi.ts",
+        "src/components/Paywall.tsx",
+        "src/App.tsx"
+      ],
+      "relatedFeatures": ["github-oauth-billing-server"]
+    },
+    "github-oauth-billing-server": {
+      "id": "github-oauth-billing-server",
+      "label": "Licensing server: GitHub OAuth + Stripe billing",
+      "description": "Express server backing the licensing client: GitHub OAuth login/pairing-code issuance, JWT session auth middleware, user storage, and Stripe checkout/webhook handling for subscription entitlement.",
+      "files": [
+        "server/src/index.ts",
+        "server/src/github-oauth.ts",
+        "server/src/auth-middleware.ts",
+        "server/src/db.ts",
+        "server/src/stripe.ts"
+      ],
+      "relatedFeatures": ["licensing-entitlement"]
+    }
+  }
+}

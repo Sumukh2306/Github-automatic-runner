@@ -1,0 +1,30 @@
+{
+  "id": "docker-run",
+  "label": "Docker sandboxed auto-run",
+  "description": "Runs an analyzed repo inside a generated Docker container (Node or Python), streams status back to the UI, and supports stopping the container.",
+  "files": [
+    "src-tauri/src/container_runner.rs",
+    "src-tauri/src/docker_bridge.rs",
+    "src-tauri/src/sandbox_dockerfile.rs",
+    "src-tauri/src/process_runner.rs",
+    "src-tauri/src/node_runtime.rs",
+    "src-tauri/src/env_writer.rs",
+    "src-tauri/src/lib.rs",
+    "src/components/RunPanel.tsx",
+    "src/lib/api.ts",
+    "src/lib/opener.ts"
+  ],
+  "imports": [
+    "src/types.ts"
+  ],
+  "importers": [
+    "src/App.tsx",
+    "src/lib/licenseApi.ts"
+  ],
+  "dbSchemas": [],
+  "apiEndpoints": [],
+  "relatedFeatures": [
+    "repo-analyze",
+    "docker-auto-install"
+  ]
+}

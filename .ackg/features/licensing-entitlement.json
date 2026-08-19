@@ -1,0 +1,31 @@
+{
+  "id": "licensing-entitlement",
+  "label": "Licensing & entitlement gate",
+  "description": "Client-side pairing-code exchange, session storage, and entitlement checks that gate access to analyze/run behind an active subscription; deliberately minimal (no refresh tokens, no OS keychain, no multi-seat billing).",
+  "files": [
+    "src-tauri/src/licensing.rs",
+    "src-tauri/src/lib.rs",
+    "src/lib/licenseApi.ts",
+    "src/components/Paywall.tsx",
+    "src/App.tsx"
+  ],
+  "imports": [
+    "src/types.ts",
+    "src/components/GuideCard.tsx",
+    "src/components/RunPanel.tsx",
+    "src/components/RepoUrlForm.tsx",
+    "src/App.css",
+    "src/components/DockerInstallDialog.tsx",
+    "src/components/Paywall.css",
+    "src/lib/api.ts",
+    "src/lib/opener.ts"
+  ],
+  "importers": [
+    "src/main.tsx"
+  ],
+  "dbSchemas": [],
+  "apiEndpoints": [],
+  "relatedFeatures": [
+    "github-oauth-billing-server"
+  ]
+}
