@@ -10,12 +10,12 @@
     "src/App.tsx"
   ],
   "imports": [
-    "src/App.css",
     "src/components/RunPanel.tsx",
+    "src/components/DockerInstallDialog.tsx",
+    "src/App.css",
+    "src/lib/api.ts",
     "src/components/Paywall.css",
     "src/components/RepoUrlForm.tsx",
-    "src/components/DockerInstallDialog.tsx",
-    "src/lib/api.ts",
     "src/types.ts",
     "src/components/GuideCard.tsx",
     "src/lib/opener.ts"

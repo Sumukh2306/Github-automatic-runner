@@ -16,18 +16,18 @@
     "src/App.tsx"
   ],
   "imports": [
-    "src/lib/licenseApi.ts",
     "src/components/DockerInstallDialog.tsx",
     "src/components/Paywall.tsx",
+    "src/lib/licenseApi.ts",
     "src/lib/opener.ts",
-    "src/App.css",
     "src/components/GuideCard.css",
+    "src/App.css",
     "src/components/RunPanel.tsx"
   ],
   "importers": [
     "src/main.tsx",
-    "src/components/RunPanel.tsx",
-    "src/components/DockerInstallDialog.tsx"
+    "src/components/DockerInstallDialog.tsx",
+    "src/components/RunPanel.tsx"
   ],
   "dbSchemas": [],
   "apiEndpoints": [],
