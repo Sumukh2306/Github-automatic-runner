@@ -55,10 +55,10 @@ const COMPOSE_FILE_CANDIDATES: &[&str] = &[
 /// In-memory record of every container ID this app has started, kept so that
 /// `cleanup_all` can force-remove anything still running when the app exits
 /// even if the normal `stop_container` path was never reached (e.g. the app
-/// was killed, or the user closed the window mid-run). Containers are
-/// started with `--rm`, but that only cleans up on a graceful stop/exit of
-/// the container itself, not if the *app* dies first and never asks it to
-/// stop.
+/// was killed, or the user closed the window mid-run). Containers are *not*
+/// started with `--rm` (see `run_start`), so nothing removes them on its own
+/// -- this registry plus `cleanup_all`/`stop_container` are the only things
+/// that ever do.
 static REGISTRY: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 /// Records a container ID so it can be force-cleaned on app exit. Called
@@ -194,10 +194,15 @@ fn parse_docker_port_output(output: &str) -> Option<u16> {
 /// build/start progress via `on_status`, and returns once the container has
 /// been observed running (or the caller-supplied port has been mapped).
 ///
-/// `dockerfile_contents` is only written to disk when the caller synthesized
-/// one AND the project doesn't already have its own `Dockerfile` at its
-/// root — a repo-provided Dockerfile is always trusted as-is and never
-/// overwritten.
+/// `dockerfile_contents` is only ever `Some` when the caller synthesized one
+/// itself (see `lib.rs`'s `run_project`, which passes `None` whenever
+/// `stack.has_dockerfile` is true) -- a repo-provided Dockerfile never
+/// reaches this function's write path at all, so it's always safe to
+/// (re)write here. Always overwriting, rather than skipping when a file
+/// already exists, matters for retries: a prior failed run may have left a
+/// broken synthesized Dockerfile on disk (e.g. from a since-fixed generator
+/// bug), and skipping the write would silently replay that same failure
+/// forever.
 pub async fn build_and_run(
     project_dir: &Path,
     dockerfile_contents: Option<&str>,
@@ -209,11 +214,9 @@ pub async fn build_and_run(
 
     if let Some(contents) = dockerfile_contents {
         let dockerfile_path = project_dir.join("Dockerfile");
-        if !dockerfile_path.exists() {
-            std::fs::write(&dockerfile_path, contents).map_err(|e| {
-                AppError::Docker(format!("failed to write synthesized Dockerfile: {e}"))
-            })?;
-        }
+        std::fs::write(&dockerfile_path, contents).map_err(|e| {
+            AppError::Docker(format!("failed to write synthesized Dockerfile: {e}"))
+        })?;
     }
 
     // --- build step ---
@@ -237,13 +240,34 @@ pub async fn build_and_run(
     let container_id = run_start(&name, container_port).await?;
     register(&container_id);
 
-    // --- resolve host port ---
-    let host_port = get_host_port(&container_id, container_port).await?;
+    // Not started with `--rm` (see `run_start`), so on any failure below the
+    // container is left behind as an inspectable "Exited" container rather
+    // than vanishing the instant it crashes -- that's what lets
+    // `wait_until_running` fetch its logs for diagnostics below instead of
+    // hitting a bare "no such container" error. Whatever happens, force-clean
+    // it up ourselves before returning, since nothing else will.
+    let result: AppResult<u16> = async {
+        let host_port = get_host_port(&container_id, container_port).await?;
+        wait_until_running(&container_id, on_status, host_port).await?;
+        Ok(host_port)
+    }
+    .await;
 
-    // --- poll for running state ---
-    wait_until_running(&container_id, on_status, host_port).await?;
-
-    Ok(ContainerHandle { container_id, host_port: Some(host_port) })
+    match result {
+        Ok(host_port) => Ok(ContainerHandle { container_id, host_port: Some(host_port) }),
+        Err(e) => {
+            let _ = Command::new("docker")
+                .arg("rm")
+                .arg("-f")
+                .arg(&container_id)
+                .stdout(StdStdio::null())
+                .stderr(StdStdio::null())
+                .status()
+                .await;
+            unregister(&container_id);
+            Err(e)
+        }
+    }
 }
 
 /// Type alias for the shared, `Arc`-wrapped status callback threaded through
@@ -340,13 +364,19 @@ fn push_tail(tail: &Mutex<Vec<String>>, line: &str) {
     }
 }
 
-/// Runs `docker run -d --rm ...` and returns the container ID printed on
-/// stdout.
+/// Runs `docker run -d ...` and returns the container ID printed on stdout.
+///
+/// Deliberately *not* run with `--rm`: a container that crashes instantly
+/// (bad start command, missing port, ...) would otherwise be auto-removed by
+/// Docker before `get_host_port`/`wait_until_running` below get a chance to
+/// inspect it or read its logs, turning a diagnosable crash into a bare
+/// "no such container" error. Callers are responsible for explicitly
+/// removing the container once they're done with it (`build_and_run`'s error
+/// path, `stop_container`, and `cleanup_all` all do this).
 async fn run_start(name: &str, container_port: u16) -> AppResult<String> {
     // Best-effort: force-remove any leftover container with this name from a
     // previous run that never got cleaned up (e.g. the app was force-killed
-    // before it could `docker rm` it, since `--rm` only fires on a graceful
-    // stop of the container itself). Without this, `docker run --name` below
+    // before it could remove it). Without this, `docker run --name` below
     // fails outright with "the container name ... is already in use".
     let _ = Command::new("docker")
         .arg("rm")
@@ -360,7 +390,6 @@ async fn run_start(name: &str, container_port: u16) -> AppResult<String> {
     let output = Command::new("docker")
         .arg("run")
         .arg("-d")
-        .arg("--rm")
         .arg("--name")
         .arg(name)
         .arg("--cpus=1.5")
@@ -405,18 +434,46 @@ async fn get_host_port(container_id: &str, container_port: u16) -> AppResult<u16
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
-        return Err(AppError::Docker(format!(
-            "docker port failed: {}",
-            stderr.trim()
-        )));
+        return Err(container_diagnostic_error(
+            container_id,
+            format!("docker port failed: {}", stderr.trim()),
+        )
+        .await);
     }
 
     let stdout = String::from_utf8_lossy(&output.stdout);
-    parse_docker_port_output(&stdout).ok_or_else(|| {
-        AppError::Docker(format!(
-            "could not parse host port from `docker port` output: {stdout:?}"
-        ))
-    })
+    match parse_docker_port_output(&stdout) {
+        Some(port) => Ok(port),
+        None => Err(container_diagnostic_error(
+            container_id,
+            format!("could not parse host port from `docker port` output: {stdout:?}"),
+        )
+        .await),
+    }
+}
+
+/// Wraps a base error message with the container's own logs when available,
+/// so a container that failed before its port/state could be inspected still
+/// surfaces *why* (e.g. the app's actual crash output) instead of just the
+/// Docker CLI's bare failure message.
+async fn container_diagnostic_error(container_id: &str, base_message: String) -> AppError {
+    let logs = Command::new("docker")
+        .arg("logs")
+        .arg(container_id)
+        .output()
+        .await
+        .ok();
+    if let Some(logs) = logs {
+        if !logs.stdout.is_empty() || !logs.stderr.is_empty() {
+            let combined = format!(
+                "{}{}",
+                String::from_utf8_lossy(&logs.stdout),
+                String::from_utf8_lossy(&logs.stderr)
+            );
+            return AppError::Docker(format!("{base_message} (container logs: {})", combined.trim()));
+        }
+    }
+    AppError::Docker(base_message)
 }
 
 /// Polls `docker inspect` until the container reports `Running`, up to a
@@ -483,12 +540,28 @@ async fn wait_until_running(
 
     match timeout(Duration::from_secs(20), poll).await {
         Ok(Ok(())) => {
-            on_status(RunStatus {
-                stage: "running".into(),
-                message: "container is ready".into(),
-                url: Some(format!("http://localhost:{host_port}")),
-            });
-            Ok(())
+            // The container process is running, but that doesn't mean the
+            // app inside is actually listening on the port we mapped -- a
+            // guessed/wrong port (see `sandbox_dockerfile.rs`'s
+            // `guessed_container_port`) or a dev server that only binds
+            // localhost inside the container both look identical to Docker
+            // (container up, nothing wrong) but leave the browser with a
+            // bare connection-reset error instead of the plain-English
+            // message this app promises. Probe the actual mapped port
+            // before declaring success so a mismatch surfaces as an
+            // actionable error instead.
+            if wait_until_port_reachable(host_port).await {
+                on_status(RunStatus {
+                    stage: "running".into(),
+                    message: "container is ready".into(),
+                    url: Some(format!("http://localhost:{host_port}")),
+                });
+                Ok(())
+            } else {
+                Err(AppError::Docker(format!(
+                    "The container started, but nothing responded on port {host_port} after several seconds. This usually means the app inside is listening on a different port than expected, or its dev server only binds to a local address inside the container. Check the project's own docs for the port it uses."
+                )))
+            }
         }
         Ok(Err(e)) => Err(e),
         Err(_) => Err(AppError::Docker(
@@ -497,11 +570,35 @@ async fn wait_until_running(
     }
 }
 
-/// Stops (and, since it was started with `--rm`, thereby removes) a
-/// container previously started by [`build_and_run`], or tears down every
-/// service of a Compose project previously started by [`compose_up`] (see
-/// [`ContainerHandle`] for the `"compose:"`-prefix convention that
-/// distinguishes the two).
+/// Polls the mapped host port with real TCP connect attempts (not just
+/// "is the container process running") for a few seconds, since a container
+/// can be `Running` in Docker's eyes while nothing inside has bound the port
+/// we mapped yet (or ever, if the port guess was wrong).
+async fn wait_until_port_reachable(host_port: u16) -> bool {
+    wait_until_port_reachable_within(host_port, Duration::from_secs(8)).await
+}
+
+async fn wait_until_port_reachable_within(host_port: u16, probe_timeout: Duration) -> bool {
+    let deadline = tokio::time::Instant::now() + probe_timeout;
+    loop {
+        if tokio::net::TcpStream::connect(("127.0.0.1", host_port))
+            .await
+            .is_ok()
+        {
+            return true;
+        }
+        if tokio::time::Instant::now() >= deadline {
+            return false;
+        }
+        sleep(Duration::from_millis(300)).await;
+    }
+}
+
+/// Stops and removes a container previously started by [`build_and_run`]
+/// (not started with `--rm`, see `run_start`, so removal has to happen
+/// explicitly here), or tears down every service of a Compose project
+/// previously started by [`compose_up`] (see [`ContainerHandle`] for the
+/// `"compose:"`-prefix convention that distinguishes the two).
 pub async fn stop_container(container_id: &str) -> AppResult<()> {
     if let Some(project_name) = container_id.strip_prefix(COMPOSE_ID_PREFIX) {
         let (program, base_args) = detect_compose_cli().await?;
@@ -556,6 +653,17 @@ pub async fn stop_container(container_id: &str) -> AppResult<()> {
             stderr.trim()
         )));
     }
+
+    // `docker stop` only stops it; without `--rm` (see `run_start`) it's left
+    // behind as an "Exited" container, so remove it explicitly. Best-effort:
+    // a failure here shouldn't fail the overall stop from the caller's POV.
+    let _ = Command::new("docker")
+        .arg("rm")
+        .arg(container_id)
+        .stdout(StdStdio::null())
+        .stderr(StdStdio::null())
+        .status()
+        .await;
 
     unregister(container_id);
     Ok(())
@@ -938,5 +1046,28 @@ mod tests {
             .or_else(|| mappings.first())
             .map(|(_, host_port)| *host_port);
         assert_eq!(picked, Some(40000));
+    }
+
+    // ---- wait_until_port_reachable ----
+
+    #[tokio::test]
+    async fn port_reachable_when_something_is_listening() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        // Keep the listener alive for the duration of the probe.
+        let _listener = listener;
+        assert!(wait_until_port_reachable(port).await);
+    }
+
+    #[tokio::test]
+    async fn port_unreachable_when_nothing_is_listening() {
+        // Bind then immediately drop, freeing the port with nothing bound to
+        // it (as opposed to picking an arbitrary port that might collide
+        // with something else on the test machine). Uses a short timeout so
+        // this test doesn't take the full production 8s retry window.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        drop(listener);
+        assert!(!wait_until_port_reachable_within(port, Duration::from_millis(200)).await);
     }
 }

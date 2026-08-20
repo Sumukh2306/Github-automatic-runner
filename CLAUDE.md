@@ -79,3 +79,33 @@ before considering any change to `src-tauri/`, `src/`, or `server/` complete.
 - Don't add features beyond what's asked, especially in the licensing/billing
   path — that code is deliberately minimal (no refresh tokens, no OS keychain,
   no multi-seat billing) until there's a real reason to grow it.
+
+<!-- ackg:agent-instructions -->
+## Codebase Knowledge Graph (ACKG)
+
+This project has an auto-maintained codebase graph at `.ackg/`. Before reading
+broadly across the repo to understand a feature or fix, check it first:
+
+1. Read `.ackg/index.json` for the list of known features (id, label,
+   one-line description).
+2. If the feature you're working on is listed, read
+   `.ackg/features/<slug>.json` (slug = the feature id without the
+   `feature:` prefix) — it gives you the exact files the feature owns
+   (`files`), the files those import (`imports`), and the files that import
+   them (`importers` — your blast radius / what else to check after a
+   change), plus any related DB schemas/API endpoints.
+3. If the feature isn't listed yet, or you touch files outside what the
+   shard describes, do the broader read as normal — the graph is a
+   shortcut, not a source of truth.
+4. When you finish a task that adds/changes a feature or its file set,
+   record it so future agents benefit: upsert an entry in
+   `.ackg/features.json` under `features.<id>` with
+   `{id, label, description, files, relatedFeatures}` (relative paths from
+   the project root — `updatedAt`/`label` can be omitted, everything else
+   defaults to empty). You cannot regenerate `.ackg/features/<slug>.json`
+   yourself; it's rebuilt when the user next clicks "Rebuild" in the app's
+   Codebase Graph tab, or reads directly from `features.json` in the
+   meantime if the shard looks stale.
+
+`.ackg/graph.json` is a deterministic, auto-rescanned import graph — don't
+hand-edit it. `.ackg/features.json` is the only file you should edit by hand.

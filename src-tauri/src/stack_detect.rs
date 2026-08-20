@@ -23,7 +23,8 @@ pub fn detect_stack(meta: &RepoMetadata) -> DetectedStack {
             let node_version = detect_node_version(meta, package_json_value.as_ref());
             let is_monorepo = detect_monorepo(meta, package_json_value.as_ref());
             let install_command = detect_install_command(&package_manager);
-            let run_command = detect_run_command(&package_manager, package_json_value.as_ref());
+            let run_command =
+                detect_run_command(&package_manager, &framework, package_json_value.as_ref());
 
             DetectedStack {
                 language,
@@ -37,6 +38,7 @@ pub fn detect_stack(meta: &RepoMetadata) -> DetectedStack {
                 install_command,
                 run_command,
                 env_var_names,
+                subproject_root: meta.subproject_root.clone(),
             }
         }
         Language::Python => {
@@ -58,6 +60,29 @@ pub fn detect_stack(meta: &RepoMetadata) -> DetectedStack {
                 install_command,
                 run_command,
                 env_var_names,
+                subproject_root: meta.subproject_root.clone(),
+            }
+        }
+        // No package manager needed -- served as-is by a static file server,
+        // so `install_command` is a no-op and `run_command` bakes in the
+        // directory to serve (see `detect_static_root`).
+        Language::StaticSite => {
+            let static_root = detect_static_root(meta);
+            DetectedStack {
+                language,
+                package_manager: PackageManager::Unknown,
+                framework: Framework::StaticHtml,
+                node_version: None,
+                python_version: None,
+                has_dockerfile,
+                has_docker_compose,
+                is_monorepo: false,
+                install_command: Some("true".to_string()),
+                run_command: Some(format!(
+                    "python3 -m http.server 8080 --directory {static_root}"
+                )),
+                env_var_names,
+                subproject_root: meta.subproject_root.clone(),
             }
         }
         Language::Unknown => DetectedStack {
@@ -72,6 +97,7 @@ pub fn detect_stack(meta: &RepoMetadata) -> DetectedStack {
             install_command: None,
             run_command: None,
             env_var_names,
+            subproject_root: meta.subproject_root.clone(),
         },
     }
 }
@@ -88,9 +114,51 @@ fn detect_language(meta: &RepoMetadata) -> Language {
         || meta.pipfile.is_some()
     {
         Language::Python
+    } else if meta
+        .files
+        .iter()
+        .any(|f| f.file_type == "blob" && f.path.to_lowercase().ends_with(".html"))
+    {
+        Language::StaticSite
     } else {
         Language::Unknown
     }
+}
+
+/// Picks the directory to serve for a static site: the shallowest directory
+/// containing an `index.html` (case-insensitive), so a browser landing on
+/// the served root gets a real page. Falls back to the shallowest directory
+/// containing any `.html` file at all if there's no `index.html` anywhere
+/// (best-effort — the user may need to navigate to a specific page), and
+/// finally to the repo root if somehow neither is found.
+fn detect_static_root(meta: &RepoMetadata) -> String {
+    fn dir_of(path: &str) -> &str {
+        path.rfind('/').map(|i| &path[..i]).unwrap_or(".")
+    }
+
+    let html_files: Vec<&str> = meta
+        .files
+        .iter()
+        .filter(|f| f.file_type == "blob" && f.path.to_lowercase().ends_with(".html"))
+        .map(|f| f.path.as_str())
+        .collect();
+
+    let mut index_dirs: Vec<&str> = html_files
+        .iter()
+        .filter(|p| p.to_lowercase().ends_with("index.html"))
+        .map(|p| dir_of(p))
+        .collect();
+    index_dirs.sort_by_key(|d| d.matches('/').count());
+    if let Some(dir) = index_dirs.first() {
+        return dir.to_string();
+    }
+
+    let mut all_dirs: Vec<&str> = html_files.iter().map(|p| dir_of(p)).collect();
+    all_dirs.sort_by_key(|d| d.matches('/').count());
+    all_dirs
+        .first()
+        .map(|d| d.to_string())
+        .unwrap_or_else(|| ".".to_string())
 }
 
 fn root_file_present(meta: &RepoMetadata, name: &str) -> bool {
@@ -384,6 +452,7 @@ fn detect_install_command(package_manager: &PackageManager) -> Option<String> {
 
 fn detect_run_command(
     package_manager: &PackageManager,
+    framework: &Framework,
     package_json: Option<&Value>,
 ) -> Option<String> {
     let scripts = package_json?.get("scripts")?.as_object()?;
@@ -392,16 +461,26 @@ fn detect_run_command(
         .iter()
         .find(|name| scripts.contains_key(**name))?;
 
+    // Vite's dev server binds to `localhost` inside the container by
+    // default (unlike CRA/Next, which already bind every interface) --
+    // without an explicit `--host`, the container looks healthy but nothing
+    // outside it can ever reach the mapped port. `npm run` needs a `--`
+    // separator to forward extra flags to the underlying script; yarn/pnpm
+    // pass them straight through.
+    let is_vite = matches!(framework, Framework::Vite);
+    let npm_suffix = if is_vite { " -- --host 0.0.0.0" } else { "" };
+    let direct_suffix = if is_vite { " --host 0.0.0.0" } else { "" };
+
     Some(match package_manager {
-        PackageManager::Npm => format!("npm run {}", script_name),
-        PackageManager::Yarn => format!("yarn {}", script_name),
-        PackageManager::Pnpm => format!("pnpm {}", script_name),
+        PackageManager::Npm => format!("npm run {script_name}{npm_suffix}"),
+        PackageManager::Yarn => format!("yarn {script_name}{direct_suffix}"),
+        PackageManager::Pnpm => format!("pnpm {script_name}{direct_suffix}"),
         // Only ever called on the Node detection branch (package.json
         // present) — Python's run command is computed separately.
         PackageManager::Unknown
         | PackageManager::Pip
         | PackageManager::Poetry
-        | PackageManager::Pipenv => format!("npm run {}", script_name),
+        | PackageManager::Pipenv => format!("npm run {script_name}{npm_suffix}"),
     })
 }
 
@@ -715,6 +794,53 @@ mod tests {
         assert_eq!(stack.run_command, Some("pnpm dev".to_string()));
     }
 
+    // ---- Vite container-networking fix: force --host 0.0.0.0 ----
+    // (Vite's dev server otherwise only binds localhost inside the
+    // container, which looks healthy to Docker but is unreachable from the
+    // host -- see container_runner.rs's port-reachability probe.)
+
+    #[test]
+    fn vite_with_npm_gets_double_dash_host_flag() {
+        let mut meta = base_meta();
+        meta.package_json = Some(
+            r#"{"devDependencies":{"vite":"5.0.0"},"scripts":{"dev":"vite"}}"#.to_string(),
+        );
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.framework, Framework::Vite);
+        assert_eq!(stack.run_command, Some("npm run dev -- --host 0.0.0.0".to_string()));
+    }
+
+    #[test]
+    fn vite_with_yarn_gets_direct_host_flag() {
+        let mut meta = base_meta();
+        meta.lockfile = Some(("yarn.lock".to_string(), "".to_string()));
+        meta.package_json = Some(
+            r#"{"devDependencies":{"vite":"5.0.0"},"scripts":{"dev":"vite"}}"#.to_string(),
+        );
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.run_command, Some("yarn dev --host 0.0.0.0".to_string()));
+    }
+
+    #[test]
+    fn vite_with_pnpm_gets_direct_host_flag() {
+        let mut meta = base_meta();
+        meta.lockfile = Some(("pnpm-lock.yaml".to_string(), "".to_string()));
+        meta.package_json = Some(
+            r#"{"devDependencies":{"vite":"5.0.0"},"scripts":{"dev":"vite"}}"#.to_string(),
+        );
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.run_command, Some("pnpm dev --host 0.0.0.0".to_string()));
+    }
+
+    #[test]
+    fn non_vite_node_project_gets_no_host_flag() {
+        let mut meta = base_meta();
+        meta.package_json = Some(r#"{"scripts":{"dev":"node server.js"}}"#.to_string());
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.framework, Framework::Node);
+        assert_eq!(stack.run_command, Some("npm run dev".to_string()));
+    }
+
     // ---- env var parsing ----
 
     #[test]
@@ -923,5 +1049,69 @@ mod tests {
         let meta = base_meta();
         let stack = detect_stack(&meta);
         assert_eq!(stack.language, Language::Unknown);
+    }
+
+    // ---- static site detection ----
+
+    #[test]
+    fn html_files_with_no_manifest_detected_as_static_site() {
+        let mut meta = base_meta();
+        meta.files = vec![file("index.html"), file("styles.css")];
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.language, Language::StaticSite);
+        assert_eq!(stack.framework, Framework::StaticHtml);
+        assert_eq!(stack.package_manager, PackageManager::Unknown);
+        assert_eq!(stack.install_command, Some("true".to_string()));
+        assert_eq!(
+            stack.run_command,
+            Some("python3 -m http.server 8080 --directory .".to_string())
+        );
+    }
+
+    #[test]
+    fn static_site_serves_shallowest_index_html_directory() {
+        let mut meta = base_meta();
+        meta.files = vec![
+            file("nav.html"),
+            file("project-code/index.html"),
+            file("project-code/styles.css"),
+        ];
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.language, Language::StaticSite);
+        assert_eq!(
+            stack.run_command,
+            Some("python3 -m http.server 8080 --directory project-code".to_string())
+        );
+    }
+
+    #[test]
+    fn static_site_falls_back_to_any_html_file_when_no_index_html() {
+        let mut meta = base_meta();
+        meta.files = vec![file("pages/about.html")];
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.language, Language::StaticSite);
+        assert_eq!(
+            stack.run_command,
+            Some("python3 -m http.server 8080 --directory pages".to_string())
+        );
+    }
+
+    #[test]
+    fn no_html_and_no_manifest_stays_unknown_language() {
+        let mut meta = base_meta();
+        meta.files = vec![file("main.go")];
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.language, Language::Unknown);
+    }
+
+    // ---- monorepo subproject fallback ----
+
+    #[test]
+    fn subproject_root_is_carried_onto_detected_stack() {
+        let mut meta = base_meta();
+        meta.package_json = Some(r#"{"scripts":{"dev":"vite"}}"#.to_string());
+        meta.subproject_root = Some("frontend".to_string());
+        let stack = detect_stack(&meta);
+        assert_eq!(stack.subproject_root, Some("frontend".to_string()));
     }
 }

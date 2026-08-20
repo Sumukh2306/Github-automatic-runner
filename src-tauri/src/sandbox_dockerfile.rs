@@ -9,7 +9,7 @@
 //! present, so we generate a minimal one from the deterministic
 //! `DetectedStack` produced by `stack_detect.rs`.
 
-use crate::types::{AppError, AppResult, DetectedStack, Framework, Language};
+use crate::types::{AppError, AppResult, DetectedStack, Framework, Language, PackageManager};
 
 /// The port the synthesized container's dev/start server is expected to
 /// listen on, based on well-known framework defaults. This is a guess used
@@ -25,6 +25,7 @@ pub fn guessed_container_port(framework: &Framework) -> u16 {
         Framework::Flask => 5000,
         Framework::FastAPI => 8000,
         Framework::Python => 8000,
+        Framework::StaticHtml => 8080,
         Framework::Unknown => 3000,
     }
 }
@@ -95,6 +96,12 @@ fn python_major_tag(python_version: Option<&str>) -> String {
 /// deterministically detected but which does not ship its own
 /// Dockerfile/compose file. Returns `AppError::Docker` if the stack has no
 /// known install or run command, since there is nothing to containerize.
+///
+/// `stack.subproject_root` is `Some(dir)` when `stack` was actually detected
+/// from a manifest nested in a subdirectory (see `github_fetch.rs`'s
+/// monorepo fallback) -- the whole repo is still copied into the image (so
+/// the subproject can see sibling directories if it reaches for them), but
+/// install/run happen with that subdirectory as the working directory.
 pub fn synthesize_dockerfile(stack: &DetectedStack) -> AppResult<String> {
     let install_command = stack.install_command.as_ref().ok_or_else(|| {
         AppError::Docker("no install command detected, cannot synthesize Dockerfile".to_string())
@@ -107,11 +114,32 @@ pub fn synthesize_dockerfile(stack: &DetectedStack) -> AppResult<String> {
 
     let base_image = match stack.language {
         Language::Python => format!("python:{}-slim", python_major_tag(stack.python_version.as_deref())),
+        // `http.server` is a Python stdlib module -- reuse the same slim base
+        // rather than adding a third image family just to serve static files.
+        Language::StaticSite => "python:3.11-slim".to_string(),
         _ => format!("node:{}-slim", node_major_tag(stack.node_version.as_deref())),
     };
 
+    // node:*-slim ships only npm out of the box -- yarn/pnpm need Corepack
+    // (bundled since Node 16.9 but inactive by default) enabled first, or
+    // their install command fails with "not found". Corepack with no pinned
+    // version defaults to the latest release, which for pnpm now requires
+    // `node:sqlite` (Node 22.5+) -- newer than our slim base images support,
+    // so pin a known-good older major here. A repo that pins its own version
+    // via package.json's "packageManager" field still overrides this default.
+    let corepack_setup = match stack.package_manager {
+        PackageManager::Pnpm => "RUN corepack enable && corepack prepare pnpm@9 --activate\n",
+        PackageManager::Yarn => "RUN corepack enable && corepack prepare yarn@1.22.22 --activate\n",
+        _ => "",
+    };
+
+    let subproject_workdir = match stack.subproject_root.as_deref() {
+        Some(dir) if !dir.is_empty() && dir != "." => format!("WORKDIR /app/{dir}\n"),
+        _ => String::new(),
+    };
+
     Ok(format!(
-        "FROM {base_image}\nWORKDIR /app\nCOPY . .\nRUN {install_command}\nEXPOSE {port}\nCMD [\"sh\", \"-c\", \"{run_command}\"]\n"
+        "FROM {base_image}\nWORKDIR /app\nCOPY . .\n{subproject_workdir}{corepack_setup}RUN {install_command}\nEXPOSE {port}\nCMD [\"sh\", \"-c\", \"{run_command}\"]\n"
     ))
 }
 
@@ -166,6 +194,7 @@ mod tests {
             install_command: Some("npm install".to_string()),
             run_command: Some("npm run dev".to_string()),
             env_var_names: Vec::new(),
+            subproject_root: None,
         }
     }
 
@@ -203,6 +232,42 @@ mod tests {
         let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
         assert!(dockerfile.contains("EXPOSE 3000"));
         assert!(dockerfile.contains("CMD [\"sh\", \"-c\", \"npm run start\"]"));
+    }
+
+    #[test]
+    fn pnpm_project_enables_corepack_before_install() {
+        let mut stack = base_stack();
+        stack.package_manager = PackageManager::Pnpm;
+        stack.install_command = Some("pnpm install".to_string());
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+
+        let corepack_pos = dockerfile.find("RUN corepack enable").expect("corepack step present");
+        let install_pos = dockerfile.find("RUN pnpm install").expect("install step present");
+        assert!(corepack_pos < install_pos);
+        // Pinned to an older major -- corepack's unpinned default fetches the
+        // latest pnpm, which now requires node:sqlite (Node 22.5+), newer
+        // than our node:*-slim base images support.
+        assert!(dockerfile.contains("corepack prepare pnpm@9 --activate"));
+    }
+
+    #[test]
+    fn yarn_project_enables_corepack_before_install() {
+        let mut stack = base_stack();
+        stack.package_manager = PackageManager::Yarn;
+        stack.install_command = Some("yarn install".to_string());
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+
+        let corepack_pos = dockerfile.find("RUN corepack enable").expect("corepack step present");
+        let install_pos = dockerfile.find("RUN yarn install").expect("install step present");
+        assert!(corepack_pos < install_pos);
+        assert!(dockerfile.contains("corepack prepare yarn@1.22.22 --activate"));
+    }
+
+    #[test]
+    fn npm_project_does_not_enable_corepack() {
+        let stack = base_stack();
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+        assert!(!dockerfile.contains("corepack"));
     }
 
     // ---- synthesize_dockerfile: error paths ----
@@ -316,6 +381,7 @@ mod tests {
             install_command: Some("pip install -r requirements.txt".to_string()),
             run_command: Some("flask --app app run --host=0.0.0.0 --port=5000".to_string()),
             env_var_names: Vec::new(),
+            subproject_root: None,
         }
     }
 
@@ -346,5 +412,37 @@ mod tests {
     fn python_major_tag_defaults_when_missing() {
         assert_eq!(python_major_tag(None), "3.11");
         assert_eq!(python_major_tag(Some("")), "3.11");
+    }
+
+    #[test]
+    fn static_site_produces_http_server_dockerfile() {
+        let mut stack = base_stack();
+        stack.language = Language::StaticSite;
+        stack.framework = Framework::StaticHtml;
+        stack.package_manager = PackageManager::Unknown;
+        stack.install_command = Some("true".to_string());
+        stack.run_command = Some("python3 -m http.server 8080 --directory project-code".to_string());
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+        assert!(dockerfile.contains("FROM python:3.11-slim"));
+        assert!(dockerfile.contains("EXPOSE 8080"));
+        assert!(dockerfile.contains("python3 -m http.server 8080 --directory project-code"));
+        assert!(!dockerfile.contains("corepack"));
+    }
+
+    #[test]
+    fn subproject_root_adds_workdir_before_install() {
+        let mut stack = base_stack();
+        stack.subproject_root = Some("frontend".to_string());
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+        let workdir_pos = dockerfile.find("WORKDIR /app/frontend").expect("subproject WORKDIR present");
+        let install_pos = dockerfile.find("RUN npm install").expect("install step present");
+        assert!(workdir_pos < install_pos);
+    }
+
+    #[test]
+    fn no_subproject_root_has_single_workdir() {
+        let stack = base_stack();
+        let dockerfile = synthesize_dockerfile(&stack).expect("should synthesize");
+        assert_eq!(dockerfile.matches("WORKDIR").count(), 1);
     }
 }

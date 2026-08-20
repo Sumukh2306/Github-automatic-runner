@@ -11,14 +11,14 @@
     "src/App.tsx"
   ],
   "imports": [
-    "src/App.css",
-    "src/lib/opener.ts",
-    "src/lib/licenseApi.ts",
-    "src/components/GuideCard.tsx",
-    "src/components/Paywall.tsx",
-    "src/components/RepoUrlForm.tsx",
+    "src/types.ts",
     "src/components/RunPanel.tsx",
-    "src/types.ts"
+    "src/App.css",
+    "src/components/Paywall.tsx",
+    "src/lib/opener.ts",
+    "src/components/RepoUrlForm.tsx",
+    "src/lib/licenseApi.ts",
+    "src/components/GuideCard.tsx"
   ],
   "importers": [
     "src/main.tsx"

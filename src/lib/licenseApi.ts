@@ -2,7 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openExternal } from "./opener";
 
 // Dev default; a later integration pass may make this configurable.
-const SIGNIN_URL = "http://localhost:4000/v1/auth/github/start";
+const SIGNIN_URL = "http://localhost:3000/v1/auth/github/start";
 
 export type EntitlementStatus = "trial" | "active" | "expired";
 

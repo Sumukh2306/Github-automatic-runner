@@ -11,5 +11,18 @@
     "input_tokens": 3486,
     "output_tokens": 189462,
     "total_cost": 2.852388
+  },
+  {
+    "id": "72466ef6-842c-485f-9378-102d70e18d25",
+    "workspace_path": "/Users/sumukhadn/vibecode/Github",
+    "workspace_name": "Github",
+    "agent_role": "unknown",
+    "model": "unknown",
+    "date": "2026-08-19",
+    "started_at": "2026-08-19T20:10:08.059Z",
+    "ended_at": "2026-08-19T20:31:55.642Z",
+    "input_tokens": 2135,
+    "output_tokens": 113234,
+    "total_cost": 1.704915
   }
 ]

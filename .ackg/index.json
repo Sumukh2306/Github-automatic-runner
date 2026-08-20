@@ -1,4 +1,35 @@
 {
-  "generatedAt": "2026-08-19T20:29:30.350552+00:00",
-  "features": []
+  "generatedAt": "2026-08-20T17:41:52.292229+00:00",
+  "features": [
+    {
+      "id": "docker-auto-install",
+      "label": "Docker auto-install",
+      "description": "Consent-gated, best-effort automated Docker Desktop/Engine install per OS (Windows/macOS/Linux), triggered from RunPanel's \"Run it\" action when Docker isn't already installed or running.",
+      "fileCount": 6
+    },
+    {
+      "id": "docker-run",
+      "label": "Docker sandboxed auto-run",
+      "description": "Runs an analyzed repo inside a generated Docker container (Node or Python), streams status back to the UI, and supports stopping the container.",
+      "fileCount": 10
+    },
+    {
+      "id": "licensing-entitlement",
+      "label": "Licensing & entitlement gate",
+      "description": "Client-side pairing-code exchange, session storage, and entitlement checks that gate access to analyze/run behind an active subscription; deliberately minimal (no refresh tokens, no OS keychain, no multi-seat billing).",
+      "fileCount": 5
+    },
+    {
+      "id": "github-oauth-billing-server",
+      "label": "Licensing server: GitHub OAuth + Stripe billing",
+      "description": "Express server backing the licensing client: GitHub OAuth login/pairing-code issuance, JWT session auth middleware, user storage, and Stripe checkout/webhook handling for subscription entitlement.",
+      "fileCount": 5
+    },
+    {
+      "id": "repo-analyze",
+      "label": "Repo analyze pipeline",
+      "description": "Fetches a GitHub repo, deterministically detects its stack, classifies runnability (Green/Yellow/DockerGate/Red), and generates a plain-English guide when it can't safely auto-run.",
+      "fileCount": 11
+    }
+  ]
 }

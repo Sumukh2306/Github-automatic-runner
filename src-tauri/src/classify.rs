@@ -98,7 +98,10 @@ pub fn classify(
         };
     }
 
-    if stack.package_manager == PackageManager::Unknown {
+    // A static site has no package manager by definition -- that's not a
+    // sign it's unrunnable, it just needs a file server instead of an
+    // install/run command.
+    if stack.package_manager == PackageManager::Unknown && stack.language != Language::StaticSite {
         return Classification {
             class: RunnabilityClass::Red,
             reasons: vec![
@@ -128,6 +131,29 @@ pub fn classify(
         };
     }
 
+    // A repo where the chosen manifest lives in a subdirectory (e.g. a
+    // frontend/+backend/ monorepo) only ever gets that one subproject run —
+    // say so up front, and name the other part(s) that were found but not
+    // chosen (see `github_fetch.rs`'s `rank_nested_manifest`) rather than
+    // implying nothing else was detected.
+    let subproject_note = stack.subproject_root.as_deref().map(|dir| {
+        if meta.subproject_alternatives.is_empty() {
+            format!(
+                "This repo has multiple parts — only `{dir}/` could be auto-detected and will be run. Any other part (e.g. a separate backend) wasn't recognized and may need manual setup; check that part's own README."
+            )
+        } else {
+            let others = meta
+                .subproject_alternatives
+                .iter()
+                .map(|d| format!("`{d}/`"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!(
+                "This repo has multiple parts — running `{dir}/`. It also has {others}, which won't be auto-run and may need manual setup; check that part's own README."
+            )
+        }
+    });
+
     // 3. Yellow — env vars referenced, but nothing that looks like a paid/private service.
     if !stack.env_var_names.is_empty() {
         let mut reasons: Vec<String> = stack
@@ -140,6 +166,7 @@ pub fn classify(
                 ".env.example is present — the project documented what it needs, a positive sign.".to_string(),
             );
         }
+        reasons.extend(subproject_note.clone());
         return Classification {
             class: RunnabilityClass::Yellow,
             reasons,
@@ -148,15 +175,20 @@ pub fn classify(
     }
 
     // 4. Green — default: nothing to configure, safe to run.
-    let reason = if meta.package_json.is_none() {
+    let reason = if stack.language == Language::StaticSite {
+        "Plain HTML/CSS/JS with no package manager or build step — served as-is, safe to run automatically.".to_string()
+    } else if meta.package_json.is_none() {
         "No package.json found — nothing to configure, safe to run automatically.".to_string()
     } else {
         "No environment variables required — safe to run automatically.".to_string()
     };
 
+    let mut reasons = vec![reason];
+    reasons.extend(subproject_note);
+
     Classification {
         class: RunnabilityClass::Green,
-        reasons: vec![reason],
+        reasons,
         missing_env_vars: Vec::new(),
     }
 }
@@ -189,6 +221,8 @@ mod tests {
             pipfile: None,
             procfile: None,
             python_version_file: None,
+            subproject_root: None,
+            subproject_alternatives: Vec::new(),
         }
     }
 
@@ -205,6 +239,7 @@ mod tests {
             install_command: Some("npm install".to_string()),
             run_command: Some("npm run dev".to_string()),
             env_var_names: Vec::new(),
+            subproject_root: None,
         }
     }
 
@@ -377,6 +412,7 @@ mod tests {
             install_command: Some("pip install -r requirements.txt".to_string()),
             run_command: Some("flask --app app run --host=0.0.0.0 --port=5000".to_string()),
             env_var_names: Vec::new(),
+            subproject_root: None,
         }
     }
 
@@ -413,5 +449,28 @@ mod tests {
         stack.run_command = None;
         let result = classify(&meta, &stack, None);
         assert_eq!(result.class, RunnabilityClass::Red);
+    }
+
+    #[test]
+    fn static_site_with_no_package_manager_is_green_not_red() {
+        let meta = base_meta();
+        let mut stack = base_stack();
+        stack.language = Language::StaticSite;
+        stack.framework = Framework::StaticHtml;
+        stack.package_manager = PackageManager::Unknown;
+        stack.install_command = Some("true".to_string());
+        stack.run_command = Some("python3 -m http.server 8080 --directory .".to_string());
+        let result = classify(&meta, &stack, None);
+        assert_eq!(result.class, RunnabilityClass::Green);
+    }
+
+    #[test]
+    fn subproject_root_adds_partial_detection_note_without_changing_class() {
+        let meta = base_meta();
+        let mut stack = base_stack();
+        stack.subproject_root = Some("frontend".to_string());
+        let result = classify(&meta, &stack, None);
+        assert_eq!(result.class, RunnabilityClass::Green);
+        assert!(result.reasons.iter().any(|r| r.contains("frontend/")));
     }
 }

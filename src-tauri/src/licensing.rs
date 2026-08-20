@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 /// Base URL used for local development builds only (see [`license_api_base`]
 /// for why release builds never read this from the environment).
-pub const DEFAULT_LICENSE_API_BASE: &str = "http://localhost:4000";
+pub const DEFAULT_LICENSE_API_BASE: &str = "http://localhost:3000";
 
 /// Base URL baked into release builds at compile time via the
 /// `LICENSE_API_BASE_URL` *build-time* env var (set in CI/the release build

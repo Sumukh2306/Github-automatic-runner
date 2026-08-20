@@ -1,480 +1,12 @@
 {
   "nodes": {
-    "symbol:src/components/RunPanel.tsx#RunPanelProps": {
-      "id": "symbol:src/components/RunPanel.tsx#RunPanelProps",
+    "symbol:src/types.ts#ContainerRunResult": {
+      "id": "symbol:src/types.ts#ContainerRunResult",
       "type": "symbol",
-      "label": "RunPanelProps",
-      "path": "src/components/RunPanel.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.343772+00:00"
-      }
-    },
-    "symbol:src/types.ts#DockerInstallStage": {
-      "id": "symbol:src/types.ts#DockerInstallStage",
-      "type": "symbol",
-      "label": "DockerInstallStage",
+      "label": "ContainerRunResult",
       "path": "src/types.ts",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342912+00:00"
-      }
-    },
-    "symbol:src/types.ts#AnalyzeResponse": {
-      "id": "symbol:src/types.ts#AnalyzeResponse",
-      "type": "symbol",
-      "label": "AnalyzeResponse",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342921+00:00"
-      }
-    },
-    "symbol:server/src/stripe.ts#STRIPE_PRICE_ID": {
-      "id": "symbol:server/src/stripe.ts#STRIPE_PRICE_ID",
-      "type": "symbol",
-      "label": "STRIPE_PRICE_ID",
-      "path": "server/src/stripe.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.336802+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#createState": {
-      "id": "symbol:server/src/github-oauth.ts#createState",
-      "type": "symbol",
-      "label": "createState",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337855+00:00"
-      }
-    },
-    "file:vite.config.ts": {
-      "id": "file:vite.config.ts",
-      "type": "file",
-      "label": "vite.config.ts",
-      "path": "vite.config.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.340792+00:00"
-      }
-    },
-    "file:src/App.tsx": {
-      "id": "file:src/App.tsx",
-      "type": "file",
-      "label": "App.tsx",
-      "path": "src/App.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.341551+00:00"
-      }
-    },
-    "file:server/src/index.ts": {
-      "id": "file:server/src/index.ts",
-      "type": "file",
-      "label": "index.ts",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.338838+00:00"
-      }
-    },
-    "symbol:src/components/GuideCard.tsx#GuideCardProps": {
-      "id": "symbol:src/components/GuideCard.tsx#GuideCardProps",
-      "type": "symbol",
-      "label": "GuideCardProps",
-      "path": "src/components/GuideCard.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.345538+00:00"
-      }
-    },
-    "symbol:server/src/stripe.ts#stripe": {
-      "id": "symbol:server/src/stripe.ts#stripe",
-      "type": "symbol",
-      "label": "stripe",
-      "path": "server/src/stripe.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.336798+00:00"
-      }
-    },
-    "symbol:server/src/auth-middleware.ts#AuthedRequest": {
-      "id": "symbol:server/src/auth-middleware.ts#AuthedRequest",
-      "type": "symbol",
-      "label": "AuthedRequest",
-      "path": "server/src/auth-middleware.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.335635+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#consumePairingCode": {
-      "id": "symbol:server/src/github-oauth.ts#consumePairingCode",
-      "type": "symbol",
-      "label": "consumePairingCode",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337863+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#db": {
-      "id": "symbol:server/src/db.ts#db",
-      "type": "symbol",
-      "label": "db",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339933+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#consumeState": {
-      "id": "symbol:server/src/github-oauth.ts#consumeState",
-      "type": "symbol",
-      "label": "consumeState",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337857+00:00"
-      }
-    },
-    "api_endpoint:GET /v1/auth/github/callback": {
-      "id": "api_endpoint:GET /v1/auth/github/callback",
-      "type": "api_endpoint",
-      "label": "GET /v1/auth/github/callback",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339763+00:00"
-      }
-    },
-    "symbol:src/types.ts#DockerStatus": {
-      "id": "symbol:src/types.ts#DockerStatus",
-      "type": "symbol",
-      "label": "DockerStatus",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342910+00:00"
-      }
-    },
-    "file:server/src/db.ts": {
-      "id": "file:server/src/db.ts",
-      "type": "file",
-      "label": "db.ts",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339892+00:00"
-      }
-    },
-    "symbol:src/components/GuideCard.tsx#GuideCard": {
-      "id": "symbol:src/components/GuideCard.tsx#GuideCard",
-      "type": "symbol",
-      "label": "GuideCard",
-      "path": "src/components/GuideCard.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.345542+00:00"
-      }
-    },
-    "file:server/src/stripe.ts": {
-      "id": "file:server/src/stripe.ts",
-      "type": "file",
-      "label": "stripe.ts",
-      "path": "server/src/stripe.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.336725+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#fetchGithubUser": {
-      "id": "symbol:server/src/github-oauth.ts#fetchGithubUser",
-      "type": "symbol",
-      "label": "fetchGithubUser",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337891+00:00"
-      }
-    },
-    "symbol:src/lib/api.ts#onRunStatus": {
-      "id": "symbol:src/lib/api.ts#onRunStatus",
-      "type": "symbol",
-      "label": "onRunStatus",
-      "path": "src/lib/api.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347800+00:00"
-      }
-    },
-    "file:server/src/auth-middleware.ts": {
-      "id": "file:server/src/auth-middleware.ts",
-      "type": "file",
-      "label": "auth-middleware.ts",
-      "path": "server/src/auth-middleware.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.335441+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#UserRow": {
-      "id": "symbol:server/src/db.ts#UserRow",
-      "type": "symbol",
-      "label": "UserRow",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339939+00:00"
-      }
-    },
-    "file:src/vite-env.d.ts": {
-      "id": "file:src/vite-env.d.ts",
-      "type": "file",
-      "label": "vite-env.d.ts",
-      "path": "src/vite-env.d.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.346774+00:00"
-      }
-    },
-    "file:src/components/Paywall.tsx": {
-      "id": "file:src/components/Paywall.tsx",
-      "type": "file",
-      "label": "Paywall.tsx",
-      "path": "src/components/Paywall.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.346135+00:00"
-      }
-    },
-    "api_endpoint:GET /v1/entitlement": {
-      "id": "api_endpoint:GET /v1/entitlement",
-      "type": "api_endpoint",
-      "label": "GET /v1/entitlement",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339765+00:00"
-      }
-    },
-    "symbol:src/types.ts#DetectedStack": {
-      "id": "symbol:src/types.ts#DetectedStack",
-      "type": "symbol",
-      "label": "DetectedStack",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342905+00:00"
-      }
-    },
-    "symbol:src/lib/api.ts#onDockerInstallStatus": {
-      "id": "symbol:src/lib/api.ts#onDockerInstallStatus",
-      "type": "symbol",
-      "label": "onDockerInstallStatus",
-      "path": "src/lib/api.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347807+00:00"
-      }
-    },
-    "symbol:src/types.ts#PackageManager": {
-      "id": "symbol:src/types.ts#PackageManager",
-      "type": "symbol",
-      "label": "PackageManager",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342899+00:00"
-      }
-    },
-    "symbol:src/components/RepoUrlForm.tsx#RepoUrlForm": {
-      "id": "symbol:src/components/RepoUrlForm.tsx#RepoUrlForm",
-      "type": "symbol",
-      "label": "RepoUrlForm",
-      "path": "src/components/RepoUrlForm.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344904+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#setStripeCustomerId": {
-      "id": "symbol:server/src/db.ts#setStripeCustomerId",
-      "type": "symbol",
-      "label": "setStripeCustomerId",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339960+00:00"
-      }
-    },
-    "symbol:server/src/stripe.ts#STRIPE_WEBHOOK_SECRET": {
-      "id": "symbol:server/src/stripe.ts#STRIPE_WEBHOOK_SECRET",
-      "type": "symbol",
-      "label": "STRIPE_WEBHOOK_SECRET",
-      "path": "server/src/stripe.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.336805+00:00"
-      }
-    },
-    "symbol:src/types.ts#Language": {
-      "id": "symbol:src/types.ts#Language",
-      "type": "symbol",
-      "label": "Language",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342903+00:00"
-      }
-    },
-    "file:src/components/DockerInstallDialog.tsx": {
-      "id": "file:src/components/DockerInstallDialog.tsx",
-      "type": "file",
-      "label": "DockerInstallDialog.tsx",
-      "path": "src/components/DockerInstallDialog.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344329+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#EntitlementStatus": {
-      "id": "symbol:src/lib/licenseApi.ts#EntitlementStatus",
-      "type": "symbol",
-      "label": "EntitlementStatus",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348562+00:00"
-      }
-    },
-    "symbol:src/types.ts#Framework": {
-      "id": "symbol:src/types.ts#Framework",
-      "type": "symbol",
-      "label": "Framework",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342901+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#getUserById": {
-      "id": "symbol:server/src/db.ts#getUserById",
-      "type": "symbol",
-      "label": "getUserById",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339955+00:00"
-      }
-    },
-    "symbol:server/src/auth-middleware.ts#SessionPayload": {
-      "id": "symbol:server/src/auth-middleware.ts#SessionPayload",
-      "type": "symbol",
-      "label": "SessionPayload",
-      "path": "server/src/auth-middleware.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.335627+00:00"
-      }
-    },
-    "api_endpoint:POST /v1/billing/webhook": {
-      "id": "api_endpoint:POST /v1/billing/webhook",
-      "type": "api_endpoint",
-      "label": "POST /v1/billing/webhook",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339758+00:00"
-      }
-    },
-    "file:src/types.ts": {
-      "id": "file:src/types.ts",
-      "type": "file",
-      "label": "types.ts",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342862+00:00"
-      }
-    },
-    "symbol:src/components/RepoUrlForm.tsx#RepoUrlFormProps": {
-      "id": "symbol:src/components/RepoUrlForm.tsx#RepoUrlFormProps",
-      "type": "symbol",
-      "label": "RepoUrlFormProps",
-      "path": "src/components/RepoUrlForm.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344898+00:00"
-      }
-    },
-    "symbol:src/components/Paywall.tsx#PaywallProps": {
-      "id": "symbol:src/components/Paywall.tsx#PaywallProps",
-      "type": "symbol",
-      "label": "PaywallProps",
-      "path": "src/components/Paywall.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.346179+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#startCheckout": {
-      "id": "symbol:src/lib/licenseApi.ts#startCheckout",
-      "type": "symbol",
-      "label": "startCheckout",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348573+00:00"
-      }
-    },
-    "file:src/components/RunPanel.tsx": {
-      "id": "file:src/components/RunPanel.tsx",
-      "type": "file",
-      "label": "RunPanel.tsx",
-      "path": "src/components/RunPanel.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.343715+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#GithubUser": {
-      "id": "symbol:server/src/github-oauth.ts#GithubUser",
-      "type": "symbol",
-      "label": "GithubUser",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337889+00:00"
-      }
-    },
-    "file:src/lib/api.ts": {
-      "id": "file:src/lib/api.ts",
-      "type": "file",
-      "label": "api.ts",
-      "path": "src/lib/api.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347735+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#exchangePairingCode": {
-      "id": "symbol:src/lib/licenseApi.ts#exchangePairingCode",
-      "type": "symbol",
-      "label": "exchangePairingCode",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348570+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#getUserByGithubId": {
-      "id": "symbol:server/src/db.ts#getUserByGithubId",
-      "type": "symbol",
-      "label": "getUserByGithubId",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339953+00:00"
-      }
-    },
-    "api_endpoint:GET /v1/auth/github/start": {
-      "id": "api_endpoint:GET /v1/auth/github/start",
-      "type": "api_endpoint",
-      "label": "GET /v1/auth/github/start",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339762+00:00"
-      }
-    },
-    "api_endpoint:POST /v1/auth/exchange": {
-      "id": "api_endpoint:POST /v1/auth/exchange",
-      "type": "api_endpoint",
-      "label": "POST /v1/auth/exchange",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339764+00:00"
-      }
-    },
-    "symbol:src/types.ts#RunStatus": {
-      "id": "symbol:src/types.ts#RunStatus",
-      "type": "symbol",
-      "label": "RunStatus",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342918+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#buildAuthorizeUrl": {
-      "id": "symbol:server/src/github-oauth.ts#buildAuthorizeUrl",
-      "type": "symbol",
-      "label": "buildAuthorizeUrl",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337866+00:00"
-      }
-    },
-    "file:src/lib/opener.ts": {
-      "id": "file:src/lib/opener.ts",
-      "type": "file",
-      "label": "opener.ts",
-      "path": "src/lib/opener.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.349377+00:00"
+        "updatedAt": "2026-08-20T17:41:52.287199+00:00"
       }
     },
     "file:src/main.tsx": {
@@ -483,268 +15,16 @@
       "label": "main.tsx",
       "path": "src/main.tsx",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342286+00:00"
+        "updatedAt": "2026-08-20T17:41:52.286669+00:00"
       }
     },
-    "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialog": {
-      "id": "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialog",
-      "type": "symbol",
-      "label": "DockerInstallDialog",
+    "file:src/components/DockerInstallDialog.tsx": {
+      "id": "file:src/components/DockerInstallDialog.tsx",
+      "type": "file",
+      "label": "DockerInstallDialog.tsx",
       "path": "src/components/DockerInstallDialog.tsx",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344377+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#setSubscriptionStatusById": {
-      "id": "symbol:server/src/db.ts#setSubscriptionStatusById",
-      "type": "symbol",
-      "label": "setSubscriptionStatusById",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339962+00:00"
-      }
-    },
-    "symbol:src/types.ts#ContainerRunResult": {
-      "id": "symbol:src/types.ts#ContainerRunResult",
-      "type": "symbol",
-      "label": "ContainerRunResult",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342923+00:00"
-      }
-    },
-    "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialogProps": {
-      "id": "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialogProps",
-      "type": "symbol",
-      "label": "DockerInstallDialogProps",
-      "path": "src/components/DockerInstallDialog.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344368+00:00"
-      }
-    },
-    "api_endpoint:POST /v1/billing/checkout-session": {
-      "id": "api_endpoint:POST /v1/billing/checkout-session",
-      "type": "api_endpoint",
-      "label": "POST /v1/billing/checkout-session",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339766+00:00"
-      }
-    },
-    "symbol:src/components/RunPanel.tsx#RunPanel": {
-      "id": "symbol:src/components/RunPanel.tsx#RunPanel",
-      "type": "symbol",
-      "label": "RunPanel",
-      "path": "src/components/RunPanel.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.343800+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#upsertUserFromGithub": {
-      "id": "symbol:server/src/db.ts#upsertUserFromGithub",
-      "type": "symbol",
-      "label": "upsertUserFromGithub",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339958+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#openGithubSignIn": {
-      "id": "symbol:src/lib/licenseApi.ts#openGithubSignIn",
-      "type": "symbol",
-      "label": "openGithubSignIn",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348575+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#checkEntitlement": {
-      "id": "symbol:src/lib/licenseApi.ts#checkEntitlement",
-      "type": "symbol",
-      "label": "checkEntitlement",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348572+00:00"
-      }
-    },
-    "symbol:src/lib/api.ts#stopProject": {
-      "id": "symbol:src/lib/api.ts#stopProject",
-      "type": "symbol",
-      "label": "stopProject",
-      "path": "src/lib/api.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347797+00:00"
-      }
-    },
-    "file:src/lib/licenseApi.ts": {
-      "id": "file:src/lib/licenseApi.ts",
-      "type": "file",
-      "label": "licenseApi.ts",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348540+00:00"
-      }
-    },
-    "api_endpoint:GET /billing/success": {
-      "id": "api_endpoint:GET /billing/success",
-      "type": "api_endpoint",
-      "label": "GET /billing/success",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339767+00:00"
-      }
-    },
-    "symbol:src/types.ts#RepoMetadata": {
-      "id": "symbol:src/types.ts#RepoMetadata",
-      "type": "symbol",
-      "label": "RepoMetadata",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342888+00:00"
-      }
-    },
-    "symbol:src/types.ts#DockerInstallStatus": {
-      "id": "symbol:src/types.ts#DockerInstallStatus",
-      "type": "symbol",
-      "label": "DockerInstallStatus",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342914+00:00"
-      }
-    },
-    "file:src/components/GuideCard.tsx": {
-      "id": "file:src/components/GuideCard.tsx",
-      "type": "file",
-      "label": "GuideCard.tsx",
-      "path": "src/components/GuideCard.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.345465+00:00"
-      }
-    },
-    "symbol:src/lib/licenseApi.ts#Entitlement": {
-      "id": "symbol:src/lib/licenseApi.ts#Entitlement",
-      "type": "symbol",
-      "label": "Entitlement",
-      "path": "src/lib/licenseApi.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.348566+00:00"
-      }
-    },
-    "symbol:src/types.ts#Classification": {
-      "id": "symbol:src/types.ts#Classification",
-      "type": "symbol",
-      "label": "Classification",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342908+00:00"
-      }
-    },
-    "symbol:server/src/auth-middleware.ts#authMiddleware": {
-      "id": "symbol:server/src/auth-middleware.ts#authMiddleware",
-      "type": "symbol",
-      "label": "authMiddleware",
-      "path": "server/src/auth-middleware.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.335646+00:00"
-      }
-    },
-    "file:server/src/github-oauth.ts": {
-      "id": "file:server/src/github-oauth.ts",
-      "type": "file",
-      "label": "github-oauth.ts",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337815+00:00"
-      }
-    },
-    "symbol:src/types.ts#Guide": {
-      "id": "symbol:src/types.ts#Guide",
-      "type": "symbol",
-      "label": "Guide",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342919+00:00"
-      }
-    },
-    "symbol:src/lib/api.ts#checkDockerStatus": {
-      "id": "symbol:src/lib/api.ts#checkDockerStatus",
-      "type": "symbol",
-      "label": "checkDockerStatus",
-      "path": "src/lib/api.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347803+00:00"
-      }
-    },
-    "symbol:src/types.ts#RunStatusStage": {
-      "id": "symbol:src/types.ts#RunStatusStage",
-      "type": "symbol",
-      "label": "RunStatusStage",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342916+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#createPairingCode": {
-      "id": "symbol:server/src/github-oauth.ts#createPairingCode",
-      "type": "symbol",
-      "label": "createPairingCode",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337859+00:00"
-      }
-    },
-    "symbol:src/lib/opener.ts#openExternal": {
-      "id": "symbol:src/lib/opener.ts#openExternal",
-      "type": "symbol",
-      "label": "openExternal",
-      "path": "src/lib/opener.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.349424+00:00"
-      }
-    },
-    "symbol:src/components/Paywall.tsx#Paywall": {
-      "id": "symbol:src/components/Paywall.tsx#Paywall",
-      "type": "symbol",
-      "label": "Paywall",
-      "path": "src/components/Paywall.tsx",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.346182+00:00"
-      }
-    },
-    "api_endpoint:GET /billing/cancel": {
-      "id": "api_endpoint:GET /billing/cancel",
-      "type": "api_endpoint",
-      "label": "GET /billing/cancel",
-      "path": "server/src/index.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339769+00:00"
-      }
-    },
-    "symbol:server/src/github-oauth.ts#exchangeCodeForToken": {
-      "id": "symbol:server/src/github-oauth.ts#exchangeCodeForToken",
-      "type": "symbol",
-      "label": "exchangeCodeForToken",
-      "path": "server/src/github-oauth.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.337879+00:00"
-      }
-    },
-    "symbol:src/types.ts#RunnabilityClass": {
-      "id": "symbol:src/types.ts#RunnabilityClass",
-      "type": "symbol",
-      "label": "RunnabilityClass",
-      "path": "src/types.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342906+00:00"
-      }
-    },
-    "symbol:server/src/db.ts#setSubscriptionStatusByCustomerId": {
-      "id": "symbol:server/src/db.ts#setSubscriptionStatusByCustomerId",
-      "type": "symbol",
-      "label": "setSubscriptionStatusByCustomerId",
-      "path": "server/src/db.ts",
-      "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.339966+00:00"
+        "updatedAt": "2026-08-20T17:41:52.288227+00:00"
       }
     },
     "file:src/components/RepoUrlForm.tsx": {
@@ -753,25 +33,88 @@
       "label": "RepoUrlForm.tsx",
       "path": "src/components/RepoUrlForm.tsx",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.344880+00:00"
+        "updatedAt": "2026-08-20T17:41:52.288494+00:00"
       }
     },
-    "symbol:src/lib/api.ts#runProject": {
-      "id": "symbol:src/lib/api.ts#runProject",
+    "symbol:src/types.ts#Language": {
+      "id": "symbol:src/types.ts#Language",
       "type": "symbol",
-      "label": "runProject",
-      "path": "src/lib/api.ts",
+      "label": "Language",
+      "path": "src/types.ts",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347795+00:00"
+        "updatedAt": "2026-08-20T17:41:52.287183+00:00"
       }
     },
-    "symbol:src/lib/api.ts#analyzeRepo": {
-      "id": "symbol:src/lib/api.ts#analyzeRepo",
+    "symbol:src/lib/licenseApi.ts#openGithubSignIn": {
+      "id": "symbol:src/lib/licenseApi.ts#openGithubSignIn",
       "type": "symbol",
-      "label": "analyzeRepo",
-      "path": "src/lib/api.ts",
+      "label": "openGithubSignIn",
+      "path": "src/lib/licenseApi.ts",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347790+00:00"
+        "updatedAt": "2026-08-20T17:41:52.290296+00:00"
+      }
+    },
+    "file:server/src/index.ts": {
+      "id": "file:server/src/index.ts",
+      "type": "file",
+      "label": "index.ts",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285071+00:00"
+      }
+    },
+    "symbol:server/src/stripe.ts#stripe": {
+      "id": "symbol:server/src/stripe.ts#stripe",
+      "type": "symbol",
+      "label": "stripe",
+      "path": "server/src/stripe.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284514+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#getUserById": {
+      "id": "symbol:server/src/db.ts#getUserById",
+      "type": "symbol",
+      "label": "getUserById",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285578+00:00"
+      }
+    },
+    "file:src/vite-env.d.ts": {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "label": "vite-env.d.ts",
+      "path": "src/vite-env.d.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.289747+00:00"
+      }
+    },
+    "symbol:src/components/RepoUrlForm.tsx#RepoUrlFormProps": {
+      "id": "symbol:src/components/RepoUrlForm.tsx#RepoUrlFormProps",
+      "type": "symbol",
+      "label": "RepoUrlFormProps",
+      "path": "src/components/RepoUrlForm.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288497+00:00"
+      }
+    },
+    "file:server/src/github-oauth.ts": {
+      "id": "file:server/src/github-oauth.ts",
+      "type": "file",
+      "label": "github-oauth.ts",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284784+00:00"
+      }
+    },
+    "api_endpoint:POST /v1/billing/webhook": {
+      "id": "api_endpoint:POST /v1/billing/webhook",
+      "type": "api_endpoint",
+      "label": "POST /v1/billing/webhook",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285304+00:00"
       }
     },
     "symbol:src/lib/api.ts#installDocker": {
@@ -780,7 +123,583 @@
       "label": "installDocker",
       "path": "src/lib/api.ts",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.347805+00:00"
+        "updatedAt": "2026-08-20T17:41:52.290013+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#db": {
+      "id": "symbol:server/src/db.ts#db",
+      "type": "symbol",
+      "label": "db",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285573+00:00"
+      }
+    },
+    "symbol:server/src/auth-middleware.ts#authMiddleware": {
+      "id": "symbol:server/src/auth-middleware.ts#authMiddleware",
+      "type": "symbol",
+      "label": "authMiddleware",
+      "path": "server/src/auth-middleware.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284029+00:00"
+      }
+    },
+    "file:server/src/auth-middleware.ts": {
+      "id": "file:server/src/auth-middleware.ts",
+      "type": "file",
+      "label": "auth-middleware.ts",
+      "path": "server/src/auth-middleware.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.283966+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#getUserByGithubId": {
+      "id": "symbol:server/src/db.ts#getUserByGithubId",
+      "type": "symbol",
+      "label": "getUserByGithubId",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285577+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#setStripeCustomerId": {
+      "id": "symbol:server/src/db.ts#setStripeCustomerId",
+      "type": "symbol",
+      "label": "setStripeCustomerId",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285579+00:00"
+      }
+    },
+    "api_endpoint:GET /billing/success": {
+      "id": "api_endpoint:GET /billing/success",
+      "type": "api_endpoint",
+      "label": "GET /billing/success",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285306+00:00"
+      }
+    },
+    "api_endpoint:POST /v1/billing/checkout-session": {
+      "id": "api_endpoint:POST /v1/billing/checkout-session",
+      "type": "api_endpoint",
+      "label": "POST /v1/billing/checkout-session",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285305+00:00"
+      }
+    },
+    "symbol:src/lib/licenseApi.ts#exchangePairingCode": {
+      "id": "symbol:src/lib/licenseApi.ts#exchangePairingCode",
+      "type": "symbol",
+      "label": "exchangePairingCode",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290294+00:00"
+      }
+    },
+    "file:src/lib/opener.ts": {
+      "id": "file:src/lib/opener.ts",
+      "type": "file",
+      "label": "opener.ts",
+      "path": "src/lib/opener.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290789+00:00"
+      }
+    },
+    "file:server/src/db.ts": {
+      "id": "file:server/src/db.ts",
+      "type": "file",
+      "label": "db.ts",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285568+00:00"
+      }
+    },
+    "api_endpoint:GET /v1/auth/github/start": {
+      "id": "api_endpoint:GET /v1/auth/github/start",
+      "type": "api_endpoint",
+      "label": "GET /v1/auth/github/start",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285304+00:00"
+      }
+    },
+    "file:src/App.tsx": {
+      "id": "file:src/App.tsx",
+      "type": "file",
+      "label": "App.tsx",
+      "path": "src/App.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.286395+00:00"
+      }
+    },
+    "file:src/types.ts": {
+      "id": "file:src/types.ts",
+      "type": "file",
+      "label": "types.ts",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287177+00:00"
+      }
+    },
+    "symbol:src/types.ts#RunStatusStage": {
+      "id": "symbol:src/types.ts#RunStatusStage",
+      "type": "symbol",
+      "label": "RunStatusStage",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287197+00:00"
+      }
+    },
+    "symbol:src/types.ts#Framework": {
+      "id": "symbol:src/types.ts#Framework",
+      "type": "symbol",
+      "label": "Framework",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287183+00:00"
+      }
+    },
+    "symbol:src/components/Paywall.tsx#PaywallProps": {
+      "id": "symbol:src/components/Paywall.tsx#PaywallProps",
+      "type": "symbol",
+      "label": "PaywallProps",
+      "path": "src/components/Paywall.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.289212+00:00"
+      }
+    },
+    "symbol:src/lib/licenseApi.ts#checkEntitlement": {
+      "id": "symbol:src/lib/licenseApi.ts#checkEntitlement",
+      "type": "symbol",
+      "label": "checkEntitlement",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290295+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#upsertUserFromGithub": {
+      "id": "symbol:server/src/db.ts#upsertUserFromGithub",
+      "type": "symbol",
+      "label": "upsertUserFromGithub",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285579+00:00"
+      }
+    },
+    "file:src/lib/api.ts": {
+      "id": "file:src/lib/api.ts",
+      "type": "file",
+      "label": "api.ts",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290002+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#setSubscriptionStatusById": {
+      "id": "symbol:server/src/db.ts#setSubscriptionStatusById",
+      "type": "symbol",
+      "label": "setSubscriptionStatusById",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285580+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#analyzeRepo": {
+      "id": "symbol:src/lib/api.ts#analyzeRepo",
+      "type": "symbol",
+      "label": "analyzeRepo",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290009+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#onDockerInstallStatus": {
+      "id": "symbol:src/lib/api.ts#onDockerInstallStatus",
+      "type": "symbol",
+      "label": "onDockerInstallStatus",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290013+00:00"
+      }
+    },
+    "file:server/src/stripe.ts": {
+      "id": "file:server/src/stripe.ts",
+      "type": "file",
+      "label": "stripe.ts",
+      "path": "server/src/stripe.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284505+00:00"
+      }
+    },
+    "file:src/lib/licenseApi.ts": {
+      "id": "file:src/lib/licenseApi.ts",
+      "type": "file",
+      "label": "licenseApi.ts",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290287+00:00"
+      }
+    },
+    "symbol:src/lib/opener.ts#openExternal": {
+      "id": "symbol:src/lib/opener.ts#openExternal",
+      "type": "symbol",
+      "label": "openExternal",
+      "path": "src/lib/opener.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290801+00:00"
+      }
+    },
+    "symbol:src/types.ts#RunnabilityClass": {
+      "id": "symbol:src/types.ts#RunnabilityClass",
+      "type": "symbol",
+      "label": "RunnabilityClass",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287193+00:00"
+      }
+    },
+    "symbol:src/types.ts#DetectedStack": {
+      "id": "symbol:src/types.ts#DetectedStack",
+      "type": "symbol",
+      "label": "DetectedStack",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287184+00:00"
+      }
+    },
+    "symbol:src/components/RunPanel.tsx#RunPanel": {
+      "id": "symbol:src/components/RunPanel.tsx#RunPanel",
+      "type": "symbol",
+      "label": "RunPanel",
+      "path": "src/components/RunPanel.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287514+00:00"
+      }
+    },
+    "symbol:src/types.ts#Guide": {
+      "id": "symbol:src/types.ts#Guide",
+      "type": "symbol",
+      "label": "Guide",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287198+00:00"
+      }
+    },
+    "symbol:src/types.ts#DockerInstallStatus": {
+      "id": "symbol:src/types.ts#DockerInstallStatus",
+      "type": "symbol",
+      "label": "DockerInstallStatus",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287196+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#consumeState": {
+      "id": "symbol:server/src/github-oauth.ts#consumeState",
+      "type": "symbol",
+      "label": "consumeState",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284789+00:00"
+      }
+    },
+    "symbol:server/src/auth-middleware.ts#SessionPayload": {
+      "id": "symbol:server/src/auth-middleware.ts#SessionPayload",
+      "type": "symbol",
+      "label": "SessionPayload",
+      "path": "server/src/auth-middleware.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284020+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#UserRow": {
+      "id": "symbol:server/src/db.ts#UserRow",
+      "type": "symbol",
+      "label": "UserRow",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285574+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#onRunStatus": {
+      "id": "symbol:src/lib/api.ts#onRunStatus",
+      "type": "symbol",
+      "label": "onRunStatus",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290011+00:00"
+      }
+    },
+    "file:src/components/RunPanel.tsx": {
+      "id": "file:src/components/RunPanel.tsx",
+      "type": "file",
+      "label": "RunPanel.tsx",
+      "path": "src/components/RunPanel.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287495+00:00"
+      }
+    },
+    "symbol:src/lib/licenseApi.ts#startCheckout": {
+      "id": "symbol:src/lib/licenseApi.ts#startCheckout",
+      "type": "symbol",
+      "label": "startCheckout",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290295+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#exchangeCodeForToken": {
+      "id": "symbol:server/src/github-oauth.ts#exchangeCodeForToken",
+      "type": "symbol",
+      "label": "exchangeCodeForToken",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284796+00:00"
+      }
+    },
+    "file:src/components/GuideCard.tsx": {
+      "id": "file:src/components/GuideCard.tsx",
+      "type": "file",
+      "label": "GuideCard.tsx",
+      "path": "src/components/GuideCard.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288964+00:00"
+      }
+    },
+    "api_endpoint:GET /v1/entitlement": {
+      "id": "api_endpoint:GET /v1/entitlement",
+      "type": "api_endpoint",
+      "label": "GET /v1/entitlement",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285305+00:00"
+      }
+    },
+    "api_endpoint:GET /billing/cancel": {
+      "id": "api_endpoint:GET /billing/cancel",
+      "type": "api_endpoint",
+      "label": "GET /billing/cancel",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285306+00:00"
+      }
+    },
+    "symbol:src/types.ts#PackageManager": {
+      "id": "symbol:src/types.ts#PackageManager",
+      "type": "symbol",
+      "label": "PackageManager",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287182+00:00"
+      }
+    },
+    "symbol:src/components/Paywall.tsx#Paywall": {
+      "id": "symbol:src/components/Paywall.tsx#Paywall",
+      "type": "symbol",
+      "label": "Paywall",
+      "path": "src/components/Paywall.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.289213+00:00"
+      }
+    },
+    "symbol:src/lib/licenseApi.ts#Entitlement": {
+      "id": "symbol:src/lib/licenseApi.ts#Entitlement",
+      "type": "symbol",
+      "label": "Entitlement",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290293+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#stopProject": {
+      "id": "symbol:src/lib/api.ts#stopProject",
+      "type": "symbol",
+      "label": "stopProject",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290010+00:00"
+      }
+    },
+    "symbol:src/types.ts#DockerStatus": {
+      "id": "symbol:src/types.ts#DockerStatus",
+      "type": "symbol",
+      "label": "DockerStatus",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287195+00:00"
+      }
+    },
+    "api_endpoint:POST /v1/auth/exchange": {
+      "id": "api_endpoint:POST /v1/auth/exchange",
+      "type": "api_endpoint",
+      "label": "POST /v1/auth/exchange",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285305+00:00"
+      }
+    },
+    "symbol:src/components/GuideCard.tsx#GuideCard": {
+      "id": "symbol:src/components/GuideCard.tsx#GuideCard",
+      "type": "symbol",
+      "label": "GuideCard",
+      "path": "src/components/GuideCard.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288974+00:00"
+      }
+    },
+    "symbol:server/src/db.ts#setSubscriptionStatusByCustomerId": {
+      "id": "symbol:server/src/db.ts#setSubscriptionStatusByCustomerId",
+      "type": "symbol",
+      "label": "setSubscriptionStatusByCustomerId",
+      "path": "server/src/db.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285583+00:00"
+      }
+    },
+    "file:src/components/Paywall.tsx": {
+      "id": "file:src/components/Paywall.tsx",
+      "type": "file",
+      "label": "Paywall.tsx",
+      "path": "src/components/Paywall.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.289204+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#createPairingCode": {
+      "id": "symbol:server/src/github-oauth.ts#createPairingCode",
+      "type": "symbol",
+      "label": "createPairingCode",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284790+00:00"
+      }
+    },
+    "symbol:src/components/RepoUrlForm.tsx#RepoUrlForm": {
+      "id": "symbol:src/components/RepoUrlForm.tsx#RepoUrlForm",
+      "type": "symbol",
+      "label": "RepoUrlForm",
+      "path": "src/components/RepoUrlForm.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288498+00:00"
+      }
+    },
+    "symbol:server/src/stripe.ts#STRIPE_WEBHOOK_SECRET": {
+      "id": "symbol:server/src/stripe.ts#STRIPE_WEBHOOK_SECRET",
+      "type": "symbol",
+      "label": "STRIPE_WEBHOOK_SECRET",
+      "path": "server/src/stripe.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284516+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#buildAuthorizeUrl": {
+      "id": "symbol:server/src/github-oauth.ts#buildAuthorizeUrl",
+      "type": "symbol",
+      "label": "buildAuthorizeUrl",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284792+00:00"
+      }
+    },
+    "symbol:server/src/auth-middleware.ts#AuthedRequest": {
+      "id": "symbol:server/src/auth-middleware.ts#AuthedRequest",
+      "type": "symbol",
+      "label": "AuthedRequest",
+      "path": "server/src/auth-middleware.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284023+00:00"
+      }
+    },
+    "symbol:server/src/stripe.ts#STRIPE_PRICE_ID": {
+      "id": "symbol:server/src/stripe.ts#STRIPE_PRICE_ID",
+      "type": "symbol",
+      "label": "STRIPE_PRICE_ID",
+      "path": "server/src/stripe.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284515+00:00"
+      }
+    },
+    "api_endpoint:GET /v1/auth/github/callback": {
+      "id": "api_endpoint:GET /v1/auth/github/callback",
+      "type": "api_endpoint",
+      "label": "GET /v1/auth/github/callback",
+      "path": "server/src/index.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285305+00:00"
+      }
+    },
+    "file:vite.config.ts": {
+      "id": "file:vite.config.ts",
+      "type": "file",
+      "label": "vite.config.ts",
+      "path": "vite.config.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.285881+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#fetchGithubUser": {
+      "id": "symbol:server/src/github-oauth.ts#fetchGithubUser",
+      "type": "symbol",
+      "label": "fetchGithubUser",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284800+00:00"
+      }
+    },
+    "symbol:src/types.ts#AnalyzeResponse": {
+      "id": "symbol:src/types.ts#AnalyzeResponse",
+      "type": "symbol",
+      "label": "AnalyzeResponse",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287198+00:00"
+      }
+    },
+    "symbol:src/types.ts#RepoMetadata": {
+      "id": "symbol:src/types.ts#RepoMetadata",
+      "type": "symbol",
+      "label": "RepoMetadata",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287180+00:00"
+      }
+    },
+    "symbol:src/components/RunPanel.tsx#RunPanelProps": {
+      "id": "symbol:src/components/RunPanel.tsx#RunPanelProps",
+      "type": "symbol",
+      "label": "RunPanelProps",
+      "path": "src/components/RunPanel.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287503+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#runProject": {
+      "id": "symbol:src/lib/api.ts#runProject",
+      "type": "symbol",
+      "label": "runProject",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290010+00:00"
+      }
+    },
+    "symbol:src/lib/api.ts#checkDockerStatus": {
+      "id": "symbol:src/lib/api.ts#checkDockerStatus",
+      "type": "symbol",
+      "label": "checkDockerStatus",
+      "path": "src/lib/api.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290012+00:00"
+      }
+    },
+    "symbol:src/types.ts#DockerInstallStage": {
+      "id": "symbol:src/types.ts#DockerInstallStage",
+      "type": "symbol",
+      "label": "DockerInstallStage",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287195+00:00"
       }
     },
     "symbol:src/types.ts#RepoFile": {
@@ -789,7 +708,88 @@
       "label": "RepoFile",
       "path": "src/types.ts",
       "metadata": {
-        "updatedAt": "2026-08-19T20:29:30.342883+00:00"
+        "updatedAt": "2026-08-20T17:41:52.287179+00:00"
+      }
+    },
+    "symbol:src/types.ts#Classification": {
+      "id": "symbol:src/types.ts#Classification",
+      "type": "symbol",
+      "label": "Classification",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287194+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#createState": {
+      "id": "symbol:server/src/github-oauth.ts#createState",
+      "type": "symbol",
+      "label": "createState",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284788+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#GithubUser": {
+      "id": "symbol:server/src/github-oauth.ts#GithubUser",
+      "type": "symbol",
+      "label": "GithubUser",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284799+00:00"
+      }
+    },
+    "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialogProps": {
+      "id": "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialogProps",
+      "type": "symbol",
+      "label": "DockerInstallDialogProps",
+      "path": "src/components/DockerInstallDialog.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288239+00:00"
+      }
+    },
+    "symbol:src/lib/licenseApi.ts#EntitlementStatus": {
+      "id": "symbol:src/lib/licenseApi.ts#EntitlementStatus",
+      "type": "symbol",
+      "label": "EntitlementStatus",
+      "path": "src/lib/licenseApi.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.290292+00:00"
+      }
+    },
+    "symbol:server/src/github-oauth.ts#consumePairingCode": {
+      "id": "symbol:server/src/github-oauth.ts#consumePairingCode",
+      "type": "symbol",
+      "label": "consumePairingCode",
+      "path": "server/src/github-oauth.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.284791+00:00"
+      }
+    },
+    "symbol:src/types.ts#RunStatus": {
+      "id": "symbol:src/types.ts#RunStatus",
+      "type": "symbol",
+      "label": "RunStatus",
+      "path": "src/types.ts",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.287197+00:00"
+      }
+    },
+    "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialog": {
+      "id": "symbol:src/components/DockerInstallDialog.tsx#DockerInstallDialog",
+      "type": "symbol",
+      "label": "DockerInstallDialog",
+      "path": "src/components/DockerInstallDialog.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288241+00:00"
+      }
+    },
+    "symbol:src/components/GuideCard.tsx#GuideCardProps": {
+      "id": "symbol:src/components/GuideCard.tsx#GuideCardProps",
+      "type": "symbol",
+      "label": "GuideCardProps",
+      "path": "src/components/GuideCard.tsx",
+      "metadata": {
+        "updatedAt": "2026-08-20T17:41:52.288973+00:00"
       }
     }
   },

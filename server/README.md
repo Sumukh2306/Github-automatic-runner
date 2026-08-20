@@ -5,8 +5,13 @@ Standalone backend service that gates a desktop app behind GitHub sign-in, a
 trial expires, every gated action requires an active Stripe subscription.
 
 This is a real external service. Before it will work for real (not just
-typecheck/build), you must set up an actual GitHub OAuth App and a Stripe
-account/product/price, then fill in `.env`.
+typecheck/build), you must set up an actual GitHub OAuth App, then fill in
+`.env`. The GitHub OAuth App is required even for local testing (sign-in
+always hits it). Stripe is not: sign-in and the 24-hour free trial
+entitlement (`GET /v1/entitlement` returning `status: "trial"`) never call
+Stripe, so `STRIPE_*` can be left blank while testing everything except the
+"Subscribe now" checkout button and the webhook route — set those up only
+once you need to test billing itself.
 
 ## One-time manual setup
 

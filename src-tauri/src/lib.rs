@@ -155,7 +155,13 @@ async fn run_project(
             .map_err(|e| e.to_string())?;
     }
 
-    let image_and_container_name = format!("{owner}-{repo}");
+    // `owner`/`repo` are validated GitHub segments (see `safe_project_dir`),
+    // but GitHub allows a trailing '-'/'_'/'.' that Docker's reference format
+    // does not — an image/container name must end in an alphanumeric, or
+    // `docker build`/`docker run` reject it outright with "invalid reference
+    // format" (e.g. repo "IDA-CREATIONS-" -> "owner-ida-creations-").
+    let image_and_container_name =
+        format!("{owner}-{repo}").trim_end_matches(['-', '_', '.']).to_string();
 
     // A repo shipping its own docker-compose.yml wins over a stray root
     // Dockerfile: Compose is the mechanism the guide told the user this

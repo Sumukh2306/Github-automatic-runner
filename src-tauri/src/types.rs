@@ -36,6 +36,17 @@ pub struct RepoMetadata {
     pub pipfile: Option<String>,
     pub procfile: Option<String>,
     pub python_version_file: Option<String>,
+    /// Directory of a nested `package.json`/`requirements.txt` used when the
+    /// repo root has neither (e.g. a monorepo with `frontend/`+`backend/`
+    /// subfolders) — `None` means the manifest that was found lives at the
+    /// repo root. See `github_fetch.rs`'s nested-manifest fallback search.
+    pub subproject_root: Option<String>,
+    /// Directories of other nested manifests found but not chosen (see
+    /// `github_fetch.rs`'s `rank_nested_manifest`) -- used by `classify.rs`
+    /// to name the part(s) of a monorepo that weren't auto-run, rather than
+    /// implying only one part was ever found.
+    #[serde(default)]
+    pub subproject_alternatives: Vec<String>,
 }
 
 impl RepoFile {
@@ -65,6 +76,9 @@ pub enum Framework {
     Django,
     FastAPI,
     Python, // generic python app, no recognized web framework
+    /// Plain HTML/CSS/JS with no package manager or build step — served
+    /// as-is by a static file server.
+    StaticHtml,
     Unknown,
 }
 
@@ -75,6 +89,9 @@ pub enum Framework {
 pub enum Language {
     Node,
     Python,
+    /// No package manager/manifest at all, but plain HTML files are present
+    /// — servable as a static site with no install step.
+    StaticSite,
     Unknown,
 }
 
@@ -95,6 +112,10 @@ pub struct DetectedStack {
     pub run_command: Option<String>,
     /// keys referenced in .env.example (names only, no values)
     pub env_var_names: Vec<String>,
+    /// Copied from `RepoMetadata::subproject_root` -- `Some(dir)` when the
+    /// manifest this stack was detected from lives in a subdirectory rather
+    /// than the repo root (see `github_fetch.rs`'s monorepo fallback).
+    pub subproject_root: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]

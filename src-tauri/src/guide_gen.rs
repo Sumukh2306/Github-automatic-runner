@@ -25,6 +25,7 @@ fn project_description(stack: &DetectedStack) -> &'static str {
         Framework::Flask => "a Python web app built with Flask",
         Framework::FastAPI => "a Python web app built with FastAPI",
         Framework::Python => "a Python project",
+        Framework::StaticHtml => "a plain HTML/CSS/JS site with no build step",
         Framework::Unknown => "a software project",
     }
 }
@@ -247,6 +248,8 @@ mod tests {
             pipfile: None,
             procfile: None,
             python_version_file: None,
+            subproject_root: None,
+            subproject_alternatives: Vec::new(),
         }
     }
 
@@ -263,6 +266,7 @@ mod tests {
             install_command: Some("npm install".to_string()),
             run_command: Some("npm run dev".to_string()),
             env_var_names: vec![],
+            subproject_root: None,
         }
     }
 

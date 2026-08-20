@@ -34,10 +34,33 @@ licensing.rs          -> talks to server/, stores the local session
 ```
 
 Supported stacks today: Node (npm/yarn/pnpm — Vite, Next.js, Create React App,
-generic Node) and Python (pip/poetry/pipenv — Flask, Django, FastAPI, generic
-Python). Any repo that ships its own `Dockerfile`/`docker-compose.yml` auto-runs
-regardless of language. Anything else is classified `Red` and shown a guide
-instead of guessed at.
+generic Node), Python (pip/poetry/pipenv — Flask, Django, FastAPI, generic
+Python), and plain static sites (HTML/CSS/JS with no package manager or build
+step, served via `python -m http.server`). Any repo that ships its own
+`Dockerfile`/`docker-compose.yml` auto-runs regardless of language. Anything
+else is classified `Red` and shown a guide instead of guessed at.
+
+**Monorepos**: if the repo root has no `package.json`/`requirements.txt` but
+one exists in a subdirectory (e.g. `frontend/package.json` alongside a
+`backend/` this app doesn't auto-detect), `github_fetch.rs` falls back to
+scanning nested manifests and ranks them — a subdirectory whose manifest
+looks like a UI framework (react-scripts/vite/next) or is named
+`client`/`frontend`/`web`/`ui` wins over a bare backend even if the backend
+sits shallower in the tree, since a non-technical user wants to see a running
+page more than an API. Only that one subproject is analyzed and run — the
+classification reasons name both the part that's running and the other
+part(s) found but not chosen, so the user knows the rest of the repo may need
+manual setup.
+
+**Container port reachability**: after starting a container, `container_runner.rs`
+does a real TCP connect to the mapped host port (not just checking the
+container process is `Running`) before declaring the run ready. This catches
+the case where the app inside the container is listening on a different port
+than guessed, or a dev server (Vite specifically) only binds to a local
+address inside the container — both previously looked like a successful run
+right up until the browser showed a bare connection-reset error. Vite's
+synthesized run command now always passes `--host 0.0.0.0` for this reason;
+CRA and Next already bind every interface by default.
 
 ### Docker auto-install
 
@@ -100,3 +123,11 @@ npm run tauri dev
   every environment (e.g. a machine that already has Docker, or one that
   can't run macOS/Windows installers); test the real install flow on a clean
   VM per OS before relying on it in production.
+- Synthesized Dockerfiles for pnpm/yarn projects pin Corepack to a specific
+  older major (`pnpm@9`, `yarn@1.22.22`) rather than letting it fetch
+  "latest" — the unpinned default currently resolves to a pnpm release that
+  requires `node:sqlite` (Node 22.5+), newer than the `node:*-slim` base
+  images this app builds on. A repo that pins its own version via
+  package.json's `"packageManager"` field still overrides this default; this
+  pin only affects repos with no such pin of their own. Revisit the pinned
+  versions periodically as the Node base image version bumps.

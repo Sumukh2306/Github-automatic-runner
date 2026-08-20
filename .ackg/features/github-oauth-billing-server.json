@@ -14,13 +14,13 @@
   "dbSchemas": [],
   "apiEndpoints": [
     "POST /v1/billing/checkout-session",
-    "GET /v1/auth/github/start",
-    "GET /v1/entitlement",
-    "POST /v1/auth/exchange",
     "POST /v1/billing/webhook",
+    "GET /v1/entitlement",
+    "GET /v1/auth/github/start",
+    "GET /billing/success",
+    "POST /v1/auth/exchange",
     "GET /v1/auth/github/callback",
-    "GET /billing/cancel",
-    "GET /billing/success"
+    "GET /billing/cancel"
   ],
   "relatedFeatures": [
     "licensing-entitlement"

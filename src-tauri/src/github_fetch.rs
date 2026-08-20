@@ -39,6 +39,8 @@ pub async fn fetch_repo_metadata(github_url: &str, token: Option<&str>) -> AppRe
         pipfile: None,
         procfile: None,
         python_version_file: None,
+        subproject_root: None,
+        subproject_alternatives: Vec::new(),
     };
 
     // Build a lookup of lowercase path -> actual path for case-insensitive
@@ -134,7 +136,102 @@ pub async fn fetch_repo_metadata(github_url: &str, token: Option<&str>) -> AppRe
             fetch_raw_file(&client, &owner, &repo, &default_branch, &path, token).await;
     }
 
+    // Monorepo fallback: nothing at the repo root, but a subdirectory has its
+    // own manifest (e.g. `frontend/package.json` in a repo that also has a
+    // `backend/` this app can't auto-detect). Fetch every nested candidate
+    // (there are rarely more than a handful) and rank them: a user wants to
+    // see a running UI more than a bare backend, so a manifest that looks
+    // like a frontend framework wins over depth alone (see
+    // `rank_nested_manifest`). Whichever wins is fetched into the same
+    // fields the root-level search would have used; every other candidate's
+    // directory is recorded too, so `classify.rs` can name the part(s) that
+    // weren't auto-run instead of implying nothing else was found.
+    if metadata.package_json.is_none() && metadata.requirements_txt.is_none() {
+        let candidate_paths: Vec<&str> = path_lookup
+            .iter()
+            .map(|(_, actual)| *actual)
+            .filter(|p| {
+                (p.ends_with("/package.json") || p.ends_with("/requirements.txt")) && p.contains('/')
+            })
+            .collect();
+
+        let mut candidates: Vec<(&str, Option<String>)> = Vec::new();
+        for path in candidate_paths {
+            let contents = fetch_raw_file(&client, &owner, &repo, &default_branch, path, token).await;
+            candidates.push((path, contents));
+        }
+
+        if let Some(winner_index) = pick_nested_manifest(&candidates) {
+            let (path, contents) = candidates.swap_remove(winner_index);
+            if let Some(contents) = contents {
+                let dir = path.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+                if path.ends_with("package.json") {
+                    metadata.package_json = Some(contents);
+                } else {
+                    metadata.requirements_txt = Some(contents);
+                }
+                metadata.subproject_root = Some(dir.to_string());
+                metadata.subproject_alternatives = candidates
+                    .into_iter()
+                    .map(|(p, _)| p.rsplit_once('/').map(|(d, _)| d).unwrap_or("").to_string())
+                    .collect();
+            }
+        }
+    }
+
     Ok(metadata)
+}
+
+/// Scores a nested manifest candidate for the monorepo fallback: a frontend
+/// framework (detected via a cheap substring check on the raw manifest text,
+/// same spirit as `stack_detect.rs`'s `deps_contain`) ranks highest since a
+/// non-technical user wants to see a running UI more than a bare backend;
+/// failing that, a directory name that conventionally means "frontend" ranks
+/// next; everything else (a bare Node/Express backend, a Python API, ...)
+/// ranks lowest. `requirements.txt` candidates have no framework markers to
+/// check (Python web frameworks live in code, not the manifest) so they only
+/// ever score on directory name.
+fn rank_nested_manifest(path: &str, contents: Option<&str>) -> i32 {
+    const UI_FRAMEWORK_MARKERS: &[&str] = &["react-scripts", "\"vite\"", "\"next\""];
+    const FRONTEND_DIR_NAMES: &[&str] = &[
+        "client", "frontend", "web", "ui", "app", "client_side", "frontend_side", "webapp",
+    ];
+
+    if let Some(contents) = contents {
+        if UI_FRAMEWORK_MARKERS.iter().any(|m| contents.contains(m)) {
+            return 100;
+        }
+    }
+
+    let dir = path.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+    let looks_like_frontend = dir
+        .split('/')
+        .any(|segment| FRONTEND_DIR_NAMES.contains(&segment.to_lowercase().as_str()));
+
+    if looks_like_frontend {
+        50
+    } else {
+        0
+    }
+}
+
+/// Picks the best-ranked candidate's index from `pick_nested_manifest`'s
+/// input list, breaking ties by shallowest path then alphabetically for a
+/// deterministic result.
+fn pick_nested_manifest(candidates: &[(&str, Option<String>)]) -> Option<usize> {
+    candidates
+        .iter()
+        .enumerate()
+        .map(|(i, (path, contents))| {
+            let score = rank_nested_manifest(path, contents.as_deref());
+            (i, score, path.matches('/').count(), *path)
+        })
+        .max_by(|a, b| {
+            a.1.cmp(&b.1)
+                .then_with(|| b.2.cmp(&a.2)) // fewer '/' (shallower) wins on tie
+                .then_with(|| b.3.cmp(&a.3)) // alphabetically-first wins on tie
+        })
+        .map(|(i, ..)| i)
 }
 
 /// Builds the shared reqwest client with the headers GitHub's API requires.
@@ -409,5 +506,75 @@ mod tests {
     #[test]
     fn rejects_invalid_characters() {
         assert!(parse_owner_repo("facebook/re act").is_err());
+    }
+
+    fn candidate<'a>(path: &'a str, contents: Option<&str>) -> (&'a str, Option<String>) {
+        (path, contents.map(|s| s.to_string()))
+    }
+
+    #[test]
+    fn picks_shallowest_when_no_framework_or_dir_name_signal() {
+        let candidates = vec![
+            candidate("service/package.json", Some(r#"{"dependencies":{"express":"4.0.0"}}"#)),
+            candidate(
+                "service/src/nested/package.json",
+                Some(r#"{"dependencies":{"express":"4.0.0"}}"#),
+            ),
+        ];
+        assert_eq!(pick_nested_manifest(&candidates), Some(0));
+    }
+
+    #[test]
+    fn prefers_react_scripts_over_shallower_backend() {
+        // real-world shape: server_side/ (depth 1, bare Express) vs.
+        // client_side/property_listing_management/ (depth 2, CRA) -- the
+        // deeper one should still win because it's the part with a UI.
+        let candidates = vec![
+            candidate("server_side/package.json", Some(r#"{"dependencies":{"express":"4.0.0"}}"#)),
+            candidate(
+                "client_side/property_listing_management/package.json",
+                Some(r#"{"dependencies":{"react-scripts":"5.0.1"}}"#),
+            ),
+        ];
+        assert_eq!(pick_nested_manifest(&candidates), Some(1));
+    }
+
+    #[test]
+    fn prefers_vite_and_next_markers_too() {
+        let vite = vec![
+            candidate("backend/package.json", Some(r#"{"dependencies":{"express":"4.0.0"}}"#)),
+            candidate("frontend/package.json", Some(r#"{"devDependencies":{"vite":"5.0.0"}}"#)),
+        ];
+        assert_eq!(pick_nested_manifest(&vite), Some(1));
+
+        let next = vec![
+            candidate("backend/package.json", Some(r#"{"dependencies":{"express":"4.0.0"}}"#)),
+            candidate("frontend/package.json", Some(r#"{"dependencies":{"next":"14.0.0"}}"#)),
+        ];
+        assert_eq!(pick_nested_manifest(&next), Some(1));
+    }
+
+    #[test]
+    fn falls_back_to_frontend_dir_name_when_no_framework_marker_fetched() {
+        let candidates = vec![
+            candidate("server/package.json", None),
+            candidate("client/package.json", None),
+        ];
+        assert_eq!(pick_nested_manifest(&candidates), Some(1));
+    }
+
+    #[test]
+    fn same_score_ties_resolve_to_shallowest_then_alphabetical() {
+        let candidates = vec![
+            candidate("backend/package.json", Some(r#"{}"#)),
+            candidate("api/package.json", Some(r#"{}"#)),
+        ];
+        assert_eq!(pick_nested_manifest(&candidates), Some(1));
+    }
+
+    #[test]
+    fn empty_candidate_list_returns_none() {
+        let candidates: Vec<(&str, Option<String>)> = vec![];
+        assert_eq!(pick_nested_manifest(&candidates), None);
     }
 }
